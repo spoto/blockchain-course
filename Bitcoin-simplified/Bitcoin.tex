@@ -1,0 +1,997 @@
+% Copyright 2021 Fausto Spoto
+%
+% Licensed under the Apache License, Version 2.0 (the "License");
+% you may not use this file except in compliance with the License.
+% You may obtain a copy of the License at
+%
+%    http://www.apache.org/licenses/LICENSE-2.0
+%
+% Unless required by applicable law or agreed to in writing, software
+% distributed under the License is distributed on an "AS IS" BASIS,
+% WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+% See the License for the specific language governing permissions and
+% limitations under the License.
+
+\documentclass[11pt]{beamer}  %% versione proiettore
+%%\documentclass[11pt,handout]{beamer} %% versione stampa
+\usepackage{lucidiJb-2ed}
+\usepackage{mathtools}
+\usepackage{relsize}
+
+\mode<article>
+{
+  \usepackage{fullpage}
+  \usepackage{hyperref}
+}
+
+\mode<presentation>
+{
+  \setbeamertemplate{background canvas}[vertical shading][bottom=red!10,top=blue!10]
+  \usetheme{Course}
+  \usefonttheme[onlysmall]{structurebold}
+}
+
+\subtitle{Blockchain Course}
+\title{Bitcoin}
+\institute{Universit\`a di Verona, Italy}
+\date{October 2024}
+
+\setbeamercovered{invisible}
+
+\def\codesize{\smaller}
+\def\<#1>{\codeid{#1}}
+\newcommand{\codeid}[1]{\ifmmode{\mbox{\codesize\ttfamily{#1}}}\else{\codesize\ttfamily #1}\fi}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}
+  \frametitle{The internet of money}
+
+  \begin{greenbox}{What do we expect from money}
+    \begin{itemize}
+    \item money should be protected from counterfeiting (\emph{legality})
+    \item money should not be spent twice (\emph{uniqueness})
+    \item no one can claim that my money belongs to him (\emph{ownership})
+    \end{itemize}
+  \end{greenbox}
+
+  \bigskip
+
+  Electronic money exists since decades (credit cards, online transactions)
+
+  \bigskip
+
+  \begin{greenbox}{}
+    Bitcoin provides a \alert{fully decentralized} electronic cash system, for the first time
+    (a single State cannot shut down the bitcoin network)
+  \end{greenbox}
+
+  \bigskip
+
+  ``Bitcoin: A Peer-to-Peer Electronic Cash System'' by Satoshi Nakamoto, 2008
+
+\end{frame}
+
+\begin{frame}\frametitle{Reference used in this course}
+
+  \begin{center}
+    \includegraphics[scale=.35,clip=false]{pictures/mastering-bitcoin.jpg}
+  \end{center}
+
+  \begin{center}
+    \url{https://github.com/bitcoinbook/bitcoinbook}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Bitcoin as a web service}
+
+  \begin{center}
+    \includegraphics[scale=.3,clip=false]{pictures/web-server.png}
+  \end{center}
+
+  \medskip
+
+  The server keeps a map (\alert{ledger}) $\mathit{user\_id}\Rightarrow\mathit{balance}$
+  and accepts transactions to transfer balances
+
+  \medskip
+
+  Users interact through a browser (\alert{wallet}) to ask to transfer balances
+
+  \medskip
+  The server is actually a worldwide peer-to-peer (p2p) network of computers
+
+  \begin{center}
+    \includegraphics[scale=.13,clip=false]{pictures/distributed.png}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Wallets}
+
+  \begin{itemize}
+  \item desktop wallets
+  \item mobile wallets
+  \item web wallets
+  \item hardware wallets
+  \item paper wallets
+  \end{itemize}
+  
+\end{frame}
+
+\begin{frame}\frametitle{Mobile wallets}
+
+  At the first start-up, a bitcoin address is created for you, then transactions
+  from/to that address are tracked:
+
+  \begin{center}
+    \includegraphics[scale=0.27,clip=false]{pictures/bitcoin-wallet.png}
+  \end{center}
+
+  The \alert{address} can be seen as our IBAN. Its creation
+  is a local operation that does not do anything on the network: fully anonymous
+
+\end{frame}
+
+\begin{frame}\frametitle{Address creation}
+
+  When Alice's wallet starts for the first time:
+
+  \begin{enumerate}
+  \item it generates a finite sequence of bits through a secure random generator
+    (a secret private key)
+  \item it computes the bitcoin address as an abstraction of the private key
+    (hashing)
+  \item it shows the bitcoin address as an alphanumeric string and as a picture (QR code)
+  \item \alert{the address is not sensitive information}: Alice can publish it in her web page
+  \item \alert{the private key is sensitive information}: Alice keeps it secret
+    \begin{itemize}
+    \item a hardware wallet stores it in its internal memory
+    \item a desktop wallet stores it in Alice's computer's file system (!)
+    \item a mobile wallet stores it in Alice's phone (!!!)
+    \item a web wallet stores it at a third-party service (!!!!!!!)
+    \end{itemize}
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}\frametitle{Alice recharges her wallet}
+  \begin{itemize}
+  \item she asks a friend to send bitcoins at her address
+  \item or meets a bitcoin seller in person
+  \item or earns bitcoin by working
+  \item or uses a bitcoin ATM
+  \item or uses a bitcoin currency exchange company
+  \end{itemize}
+
+  \bigskip
+
+  \begin{greenbox}{What is the price?}
+    It is not set by the computer network! It's a social
+    agreement, the average of the last sell operations.
+    You can look online for it
+  \end{greenbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{The recharge transaction}
+
+  \begin{enumerate}
+  \item Joe (the seller) specifies in his wallet Alice's bitcoin address
+    as destination (or scans Alice's QR code with his mobile)
+  \item Joe signs a transaction (a sequence of bits),
+    with his private key, stating: \emph{``I acknowledge
+    to send X bitcoins from my address to Alice's destination address''}
+  \item Joe's wallet broadcasts the signed transactions
+    to one (or more) servers of the bitcoin network
+  \item the network spreads the information and eventually the transaction is cleared
+    (in $10$ minutes or more)
+  \item Alice's wallet polls the bitcoin network for a transaction having
+    Alice's address as destination and updates the balance on the screen
+    accordingly (\alert{confirmation})
+  \end{enumerate}
+
+\end{frame}
+
+\begin{frame}\frametitle{The spend transaction}
+
+  Alice's wallet is now recharged and she wants to buy a coffee at Bob's coffee shop:
+
+  \begin{enumerate}
+  \item Alice's wallet signs, with her private key, a transaction
+    (a sequence of bits) stating: \emph{``I acknowledge to send Y bitcoins from Alice's address
+    to Bob's destination address''} (some metadata can be added)
+  \item the transaction is broadcast to one (or more) nodes of the
+    bitcoin network and eventually cleared
+  \item Alice's wallet polls the bitcoin network for a transaction having
+    her address as source and updates the balance on the screen
+    accordingly (\alert{confirmation})
+  \end{enumerate}
+
+  \medskip
+  See it online:
+  {\scriptsize\url{https://blockchair.com/en/bitcoin/transaction/0627052b6f28912f2703066a912ea577f2ce4da4caa5a5fbd8a57286c345c2f2}}
+
+\end{frame}
+
+\begin{frame}\frametitle{Transactions form a chain, outputs can be change}
+
+  \begin{center}
+    \includegraphics[scale=0.23,clip=false]{pictures/mbc2_0204.png}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Typical transaction: pay somebody and gets the change}
+
+  \begin{center}
+    \includegraphics[scale=1.2,clip=false]{pictures/mbc2_0205.png}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Typical transaction: aggregate small notes into a larger one}
+
+  \begin{center}
+    \includegraphics[scale=1.2,clip=false]{pictures/mbc2_0206.png}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Typical transaction: distribution}
+
+  \begin{center}
+    \includegraphics[scale=1.2,clip=false]{pictures/mbc2_0207.png}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{A DAG of transactions}
+
+  \begin{center}
+    \includegraphics[width=\textwidth,clip=false]{pictures/bitcoin-dag.png}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{How Alice's wallet prepares a transaction}
+
+  \begin{enumerate}
+  \item Alice's wallet keeps a list of all known unspent outputs for the address
+    of Alice
+    \begin{itemize}
+    \item if it does not know it, it can query the bitcoin network through an API
+    \end{itemize}
+  \item her wallet selects a subset $\mathit{inputs}$ of the unspent outputs, enough to cover
+    the $\mathit{amount}$ of the transaction
+    \begin{itemize}
+    \item any strategy can be applied here
+    \end{itemize}
+  \item her wallet specifies an output for the destination address of the transaction
+    and the $\mathit{amount}\ge 0$ sent to that output
+  \item her wallet specifies a second output, normally Alice's address itself, and the
+    $\mathit{change}\ge 0$ sent back to Alice
+  \item the difference
+    \[
+    \mathit{fee}=\sum\mathit{inputs}-\mathit{amount}-\mathit{change}\ge 0
+    \]
+    is the network's reward (and protection) for processing the transaction
+  \end{enumerate}
+
+\end{frame}
+
+\begin{frame}\frametitle{How Alice sends the transaction}
+
+  \begin{enumerate}
+  \item Alice's wallet sends the bytes of the transaction to a node of the
+    bitcoin p2p network
+  \item the transaction gets forwarded among some peers (flooding)
+  \item the wallet of the destination will very soon see a transaction
+    for its address and can assume that it will eventually be processed
+    (\alert{unconfirmed transaction})
+  \item eventually, around $10$ minutes later,
+    the transaction will be processed by the network and
+    the wallet of the destination will notice that (\alert{confirmed transaction})
+  \item after some time, around one hour, the transaction can be considered
+    as definitively processed (\alert{finalized transaction})
+  \end{enumerate}
+
+  Merchants can wait for 3, 4 or 5 before handling over the good,
+  depending on the relevance of the transaction
+
+\end{frame}
+
+\begin{frame}\frametitle{Miners and Rewards}
+
+  \begin{greenbox}{Miners are (some) nodes of the bitcoin network. They receive, forward
+      and aggregate transactions into collectors, called \alert{blocks}}
+    When a node creates a new block, it has the right to add a
+    \emph{coinbase} transaction
+    with no inputs, an address $\mu$ as only output and as amount:
+    \begin{itemize}
+    \item the sum of the fees $\phi_1\cdots\phi_n$ of the $n$ transactions in the block
+    \item plus some amount of money $\iota$ created out of thin air
+    \end{itemize}
+  \end{greenbox}
+
+  \bigskip
+
+  \begin{greenbox}{}
+    Typically, $\mu$ belongs to the person/organization who owns the machine that runs the node
+  \end{greenbox}
+
+  \bigskip
+
+  \begin{greenbox}{}
+    $\iota$ is the \alert{inflation}: it is computed through a fixed algorithm that makes it decrease with the time
+    and will eventually reach $0$, the day when 21,000,000 total bitcoins will be mined
+    \begin{itemize}
+    \item[$\Rightarrow$] bitcoin is deflationary
+    \end{itemize}
+  \end{greenbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{Bitcoin supply over the years: halvings}
+
+  \begin{center}
+    \includegraphics[width=\textwidth,clip=false]{pictures/mbc2_1001.png}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{How miners work}
+
+  \begin{enumerate}
+    \item Each miner listens the p2p network for new transactions and stores them in a
+      temporary area called mempool
+    \item when enough new transactions are available in the mempool, it selects some of them
+      \begin{itemize}
+      \item typically, it selects those with the largest fees, but any other choice is fine: different miners can use different strategies
+      \end{itemize}
+    \item it builds a new block (\alert{mining}):
+      \begin{itemize}
+      \item it adds the selected transactions
+      \item it adds a special \alert{coinbase transaction} with no inputs, whose only output is $\mu$
+        and whose amount is $\iota+\sum_{i=1}^n\phi_i$
+      \item it tags the block with a reference to the previous block
+      \item it tags the block with a nonce computed by solving an expensive puzzle
+      \item it forwards the new block to all its peers
+      \end{itemize}
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}\frametitle{Block's height, depth and confirmations}
+
+  \begin{center}
+    \includegraphics[scale=1,clip=false]{pictures/mbc2_0209.png}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Cryptography}
+
+  \begin{greenbox}{Bitcoin uses cryptography for many goals}
+    \begin{description}
+      \item[Hashing]
+        \begin{itemize}
+        \item for synthetic represention of very long information (compaction)
+        \item for machine-independent pointers to data structures (reference)
+        \item for solving a mathematical puzzle (mining)
+        \end{itemize}
+        \bigskip
+      \item[Signature]
+        \begin{itemize}
+        \item to prove the identity of the sender of transactions (witness)
+        \end{itemize}
+    \end{description}
+  \end{greenbox}
+
+  \bigskip
+
+  \begin{redbox}{}
+    Bitcoin doesn't use cryptography to hide data
+    (everybody sees everything)
+  \end{redbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{Cryptographic hash functions}
+
+  \begin{greenbox}{}
+    A \alert{hash function} maps data of arbitrary size to data of fixed size
+  \end{greenbox}
+
+  \begin{center}
+    \includegraphics[scale=0.38,clip=false]{pictures/hashing.png}
+  \end{center}
+
+  \begin{greenbox}{Cryptographic hash function}
+    \begin{enumerate}
+    \item deterministic
+    \item verifiable (in linear time)
+    \item non-correlated (small change of input $\Rightarrow$ extensive change of hash)
+    \item practically irreversible (\emph{one-way})
+    \item collision-protected: difficult to compute two inputs with same hash
+    \end{enumerate}
+  \end{greenbox}
+  
+\end{frame}
+
+\begin{frame}\frametitle{Asymmetric encryption}
+
+  \begin{center}
+    Secure random generator $\Rightarrow$ private key $\xRightarrow[]{\text{ECM}}$ public key
+  \end{center}
+
+  Ellyptic Curve Multiplication (ECM) is an abstraction or hashing algorithm
+  
+  \begin{center}
+    \includegraphics[scale=0.26,clip=false]{pictures/asymmetric-encryption.png}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{But the keys can be swapped!}
+
+  \begin{center}
+    \includegraphics[scale=0.3,clip=false]{pictures/asymmetric-encryption-swapped.png}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Bitcoin addresses}
+
+  \begin{itemize}
+  \item private key: $256$ bits ($32$ bytes)
+  \item public key: $256$ bits
+  \item bitcoin address: $160$ bits ($20$ bytes \emph{ie.}, $40$ hex digits)
+  \item usually represented in base 58 for compaction and with checksum
+  \end{itemize}
+
+  \begin{center}
+    \includegraphics[scale=1,clip=false]{pictures/mbc2_0401.png}
+  \end{center}
+
+  \[A=\mathit{RIPEMD160}(\mathit{SHA256}(K))\]
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{Wallets}
+
+  \begin{greenbox}{}
+    A wallet is a software \alert{application} that keeps track of keys.
+    It creates and broadcasts transactions signed with those keys
+  \end{greenbox}
+
+  \bigskip
+  \begin{greenbox}{The simplest: a nondeterministic wallet (a bunch of keys)}
+    \begin{center}
+      \includegraphics[scale=0.45,clip=false]{pictures/mbc2_0501.png}
+    \end{center}
+    Hard to backup!
+  \end{greenbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{Deterministic wallets (BIP-32, seeded)}
+
+  \begin{greenbox}{Streams of keys}
+    They store just a seed, from which streams of keys are derived:
+    \begin{itemize}
+    \item only the seed must be stored, backed up and kept private
+    \item different streams can be allocated for different goals or to distinct enterprise departments
+    \end{itemize}
+  \end{greenbox}
+
+  \medskip
+
+  \begin{center}
+    \includegraphics[scale=0.73,clip=false]{pictures/hd-wallet.png}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Encoding the seed as mnemonic code words (BIP-39)}
+
+  \begin{greenbox}{What is simpler and less error-prone to remember and backup?}
+    \begin{center}
+      \texttt{0C1E24E5917779D297E14D45F14E1A1A}\\
+      \mbox{}\\
+      or rather\\
+      \mbox{}\\
+      \texttt{army van defense carry jealous true}\\
+      \texttt{garbage claim echo media make crunch}\\
+      $+$ password
+    \end{center}
+  \end{greenbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{Practical considerations}
+
+  \begin{itemize}
+  \item keep the mnemonic on paper, never in digital form
+  \item memorize the password
+  \item let somebody else memorize the password (at least, before you die)
+  \end{itemize}
+
+  \bigskip
+
+  \begin{redbox}{There are no \emph{wrong} passwords}
+    Every password leads to some wallet, which unless previously used will be empty
+  \end{redbox}
+
+\end{frame}
+
+\begin{frame}[fragile]\frametitle{A transaction, in detail}
+
+  {\scriptsize\begin{alltt}
+\{
+  "vins": [
+    \{
+      "txid": "7957a35fe64f80d234d76d83a2a8f1a0d8149a41d81de548f0a65a8a999f6f18",
+      "vout": 0,
+      "unlock": "3045022100884d142d86652a3f47... 0484ecc0d46f..."
+    \}
+  ],
+  "vouts": [
+    \{
+      "value": 0.01500000,
+      "lock": "DUP HASH160 ab68025513c3dbd2f7b92a94e0581f5d50f654e7 
+               EQUALVERIFY CHECKSIG"
+    \},
+    \{
+      "value": 0.08450000,
+      "lock": "DUP HASH160 7f9b1a7fb68d60c536c2fd8aeaa53a8f3cc025a8
+               EQUALVERIFY CHECKSIG"
+    \}
+  ]
+\}
+\end{alltt}}
+
+\end{frame}
+
+\begin{frame}[fragile]\frametitle{A transaction, in detail}
+
+  \begin{center}
+    two new UTXOs (unspent transaction outputs)
+  \end{center}
+
+  {\scriptsize\begin{alltt}
+\{
+  "vins": [
+    \{
+      "txid": "7957a35fe64f80d234d76d83a2a8f1a0d8149a41d81de548f0a65a8a999f6f18",
+      "vout": 0,
+      "unlock": "3045022100884d142d86652a3f47... 0484ecc0d46f..."
+    \}
+  ],
+  \color{red}{"vouts": [
+    \{
+      "value": 0.01500000,
+      "lock": "DUP HASH160 ab68025513c3dbd2f7b92a94e0581f5d50f654e7
+               EQUALVERIFY CHECKSIG"
+    \},
+    \{
+      "value": 0.08450000,
+      "lock": "DUP HASH160 7f9b1a7fb68d60c536c2fd8aeaa53a8f3cc025a8
+               EQUALVERIFY CHECKSIG",
+    \}
+  ]}
+\}
+\end{alltt}}
+
+\end{frame}
+
+\begin{frame}[fragile]\frametitle{A transaction, in detail}
+
+  \begin{center}
+    reference to an old UTXO (soon to be TXO)
+  \end{center}
+
+  {\scriptsize\begin{alltt}
+\{
+  \alert{"vins": [
+    \{
+      "txid": "7957a35fe64f80d234d76d83a2a8f1a0d8149a41d81de548f0a65a8a999f6f18",
+      "vout": 0,
+      "unlock": "3045022100884d142d86652a3f47... 0484ecc0d46f..."
+    \}
+  ]},
+  "vouts": [
+    \{
+      "value": 0.01500000,
+      "lock": "DUP HASH160 ab68025513c3dbd2f7b92a94e0581f5d50f654e7
+               EQUALVERIFY CHECKSIG"
+    \},
+    \{
+      "value": 0.08450000,
+      "lock": "DUP HASH160 7f9b1a7fb68d60c536c2fd8aeaa53a8f3cc025a8
+               EQUALVERIFY CHECKSIG"
+    \}
+  ]
+\}
+\end{alltt}}
+
+\end{frame}
+
+\begin{frame}[fragile]\frametitle{A transaction, in detail}
+
+  \begin{center}
+    the amount of the first new UTXO (in satoshis)
+  \end{center}
+
+  {\scriptsize\begin{alltt}
+\{
+  "vins": [
+    \{
+      "txid": "7957a35fe64f80d234d76d83a2a8f1a0d8149a41d81de548f0a65a8a999f6f18",
+      "vout": 0,
+      "unlock": "3045022100884d142d86652a3f47... 0484ecc0d46f..."
+    \}
+  ],
+  "vouts": [
+    \{
+      \alert{"value": 0.01500000},
+      "lock": "DUP HASH160 ab68025513c3dbd2f7b92a94e0581f5d50f654e7
+               EQUALVERIFY CHECKSIG"
+    \},
+    \{
+      "value": 0.08450000,
+      "lock": "DUP HASH160 7f9b1a7fb68d60c536c2fd8aeaa53a8f3cc025a8
+               EQUALVERIFY CHECKSIG"
+    \}
+  ]
+\}
+\end{alltt}}
+
+\end{frame}
+
+\begin{frame}[fragile]\frametitle{A transaction, in detail}
+
+  \begin{center}
+    the locking or witness script of the first new UTXO (crypto-puzzle)
+  \end{center}
+
+  {\scriptsize\begin{alltt}
+\{
+  "vins": [
+    \{
+      "txid": "7957a35fe64f80d234d76d83a2a8f1a0d8149a41d81de548f0a65a8a999f6f18",
+      "vout": 0,
+      "unlock": "3045022100884d142d86652a3f47... 0484ecc0d46f..."
+    \}
+  ],
+  "vouts": [
+    \{
+      "value": 0.01500000,
+      \alert{"lock": "DUP HASH160 ab68025513c3dbd2f7b92a94e0581f5d50f654e7
+               EQUALVERIFY CHECKSIG"}
+    \},
+    \{
+      "value": 0.08450000,
+      "lock": "DUP HASH160 7f9b1a7fb68d60c536c2fd8aeaa53a8f3cc025a8
+               EQUALVERIFY CHECKSIG"
+    \}
+  ]
+\}
+\end{alltt}}
+
+\end{frame}
+
+\begin{frame}[fragile]\frametitle{A transaction, in detail}
+
+  \begin{center}
+    the hash of the transaction whose $\mathtt{vout}^{\mathit{th}}$ UTXO is being spent
+  \end{center}
+
+  {\scriptsize\begin{alltt}
+\{
+  "vins": [
+    \{
+      \alert{"txid": "7957a35fe64f80d234d76d83a2a8f1a0d8149a41d81de548f0a65a8a999f6f18",
+      "vout": 0},
+      "unlock": "3045022100884d142d86652a3f47... 0484ecc0d46f..."
+    \}
+  ],
+  "vouts": [
+    \{
+      "value": 0.01500000,
+      "lock": "DUP HASH160 ab68025513c3dbd2f7b92a94e0581f5d50f654e7
+               EQUALVERIFY CHECKSIG"
+    \},
+    \{
+      "value": 0.08450000,
+      "lock": "DUP HASH160 7f9b1a7fb68d60c536c2fd8aeaa53a8f3cc025a8
+               EQUALVERIFY CHECKSIG"
+    \}
+  ]
+\}
+\end{alltt}}
+
+\end{frame}
+
+\begin{frame}[fragile]\frametitle{A transaction, in detail}
+
+  \begin{center}
+    the unlocking script (usually digital signature + public key)
+  \end{center}
+
+  {\scriptsize\begin{alltt}
+\{
+  "vins": [
+    \{
+      "txid": "7957a35fe64f80d234d76d83a2a8f1a0d8149a41d81de548f0a65a8a999f6f18",
+      "vout": 0,
+      \alert{"unlock": "3045022100884d142d86652a3f47... 0484ecc0d46f..."}
+    \}
+  ],
+  "vouts": [
+    \{
+      "value": 0.01500000,
+      "lock": "DUP HASH160 ab68025513c3dbd2f7b92a94e0581f5d50f654e7
+               EQUALVERIFY CHECKSIG"
+    \},
+    \{
+      "value": 0.08450000,
+      "lock": "DUP HASH160 7f9b1a7fb68d60c536c2fd8aeaa53a8f3cc025a8
+               EQUALVERIFY CHECKSIG",
+    \}
+  ]
+\}
+\end{alltt}}
+
+\end{frame}
+
+\begin{frame}[fragile]\frametitle{A transaction, in detail}
+
+  \begin{center}
+    scripts are written in the Script programming language
+  \end{center}
+
+  {\scriptsize\begin{alltt}
+\{
+  "vins": [
+    \{
+      "txid": "7957a35fe64f80d234d76d83a2a8f1a0d8149a41d81de548f0a65a8a999f6f18",
+      "vout": 0,
+      "unlock": \alert{"3045022100884d142d86652a3f47... 0484ecc0d46f..."}
+    \}
+  ],
+  "vouts": [
+    \{
+      "value": 0.01500000,
+      "lock": \alert{"DUP HASH160 ab68025513c3dbd2f7b92a94e0581f5d50f654e7
+               EQUALVERIFY CHECKSIG"}
+    \},
+    \{
+      "value": 0.08450000,
+      "lock": \alert{"DUP HASH160 7f9b1a7fb68d60c536c2fd8aeaa53a8f3cc025a8
+               EQUALVERIFY CHECKSIG"}
+    \}
+  ]
+\}
+\end{alltt}}
+
+\end{frame}
+
+\begin{frame}\frametitle{The Script programming language}
+
+  \begin{greenbox}{Reverse-polish stack-based stateless language}
+    \begin{itemize}
+    \item[{\includegraphics[scale=0.03]{pictures/check.png}}] sequence
+    \item[{\includegraphics[scale=0.03]{pictures/check.png}}] conditional
+    \item[{\includegraphics[scale=0.0135]{pictures/uncheck.png}}] repetition
+    \end{itemize}
+
+    \begin{center}
+      \alert{$\Rightarrow$ Turing incomplete}
+    \end{center}
+
+  \end{greenbox}
+
+  \bigskip
+
+  \begin{greenbox}{Why Turing incomplete?}
+    \begin{enumerate}
+    \item predictable execution time
+    \item guaranteed termination
+    \end{enumerate}
+
+    \begin{center}
+      denial-of-service attacks are impossible at language level
+    \end{center}
+
+  \end{greenbox}
+
+\end{frame}
+
+\begin{frame}[fragile]\frametitle{Typical scripts of bitcoin transactions ($99.99\%$ of the cases)}
+
+{\scriptsize\begin{alltt}
+previous_tx = \{ // this transaction has hash H
+  "vins": .....
+  "vouts": [ \{ "value": ..., {\color{blue}{"lock": "this money is for X"}} \}, ... ]
+\}
+
+tx = \{
+  "vins": [ \{ "txid": H, "vout": ..., {\color{blue}{"unlock": "I'm X and here is my signature"}} \}, ... ],
+  "vouts": ...
+\}
+\end{alltt}}
+
+    {\small\begin{alltt}
+    boolean is_valid(Transaction tx) \{
+      for each (txid, vout, unlock) in tx.vins
+        previous_tx = \alert{get_transaction}(txid)
+        lock = previous_tx.vouts[vout].lock
+        if ({\color{blue}{unlock lock}} do not match)
+          return false
+
+      return true
+    \}
+    \end{alltt}}
+
+\end{frame}
+
+\begin{frame}\frametitle{Mining}
+
+  \begin{center}
+    \includegraphics[scale=0.1,clip=false]{pictures/mining.png}
+  \end{center}
+
+  \bigskip
+
+  \begin{greenbox}{The vision of the miner}
+    The goal of mining is to mint new coins and earn money
+  \end{greenbox}
+
+  \bigskip
+
+  \begin{greenbox}{The vision of Nakamoto}
+    The goal of mining is to secure the bitcoin network
+  \end{greenbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{Miners are expected to create new \emph{valid} blocks}
+
+  \begin{greenbox}{New valid block = it respects the {\color{pink}{consensus rules}}}
+    \begin{itemize}
+    \item the structure of data in the header and transactions must be correct
+    \item transactions have at least one input (but for coinbase transactions)
+    \item transactions have at least one output
+    \item transactions do not create money (but for coinbase transactions)
+    \item coinbase transactions have a correct reward
+    \item transactions are all valid (their unlocking scripts match the corresponsing locking scripts)
+    \item transaction inputs refer to unspent UTXO only
+      (\alert{no double-spending inside the same history})
+    \item \ldots
+    \end{itemize}
+  \end{greenbox}
+  
+\end{frame}
+
+\begin{frame}\frametitle{Whom should win?}
+
+  \begin{redbox}{The construction of a new block is too easy!}
+    Just a small fraction of a second
+
+    \begin{itemize}
+    \item[$\Rightarrow$] each miner can build as many blocks as it wants
+    \item[$\Rightarrow$] each miner can decide its own history
+    \end{itemize}
+  \end{redbox}
+
+  \bigskip
+  \bigskip
+
+  \pause
+
+  \begin{center}
+    The real genius of Nakamoto:\\
+
+    \mbox{}\\
+    
+    {\Huge make it randomly hard!}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Proof-of-work (PoW)}
+
+  \begin{greenbox}{Add the following consensus rule}
+    The hash of valid blocks is smaller than
+    a given constant $\mathit{difficulty}$
+  \end{greenbox}
+
+  \bigskip
+
+  \begin{greenbox}{Each miner does some work}
+    \begin{enumerate}
+    \item build a new block
+    \item set the nonce field of its header to a random value
+    \item compute the hash $h$ of the header
+    \item if $h < \mathit{difficulty}$ stop
+    \item go back to step 2
+    \end{enumerate}
+  \end{greenbox}
+
+  \bigskip
+
+  \begin{itemize}
+  \item the nonce in the header of the resulting block is the PoW
+  \item the time to solve this puzzle is inversely proportional to $\mathit{difficulty}$
+  \item the algorithm can be easily run in parallel
+  \end{itemize}
+
+\end{frame}
+
+\begin{frame}\frametitle{The magic behind PoW}
+
+  \begin{greenbox}{}
+    It makes expensive the production of new blocks, in time and cost (electricity)
+    \begin{itemize}
+    \item who produces invalid blocks sees its blocks rejected by peers and wastes resources
+    \item a single node cannot drive the history, since it must fight against
+      the hashing power of all other nodes together
+    \item forks become unlikely, since the probability of finding a new block at the same time
+      is small
+    \end{itemize}
+  \end{greenbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{Difficulty over time}
+
+  \begin{center}
+    \includegraphics[width=\textwidth,clip=false]{pictures/difficulty.jpg}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{PoW costs electricity}
+
+  \begin{greenbox}{2019}
+    \begin{center}
+      \includegraphics[scale=0.17,clip=false]{pictures/bitcoin-consumption.jpg}
+      \includegraphics[scale=0.14,clip=false]{pictures/greta.jpg}
+    \end{center}
+  \end{greenbox}
+    
+\end{frame}
+
+\begin{frame}\frametitle{Consensus attacks}
+
+  \begin{greenbox}{Two main categories}
+    \begin{enumerate}
+    \item history change (for the topmost few blocks)
+    \item denial-of-service (against specific transactions or accounts)
+    \end{enumerate}
+  \end{greenbox}
+
+  \bigskip
+
+  Possible if the attacker controls a large portion of the total hashing power
+
+  \begin{center}
+    \includegraphics[scale=0.17,clip=false]{pictures/51-percenters.jpg}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Bitcoin has probabilistic finality}
+
+  \begin{center}
+    \includegraphics[width=\textwidth,clip=false]{pictures/finality.png}
+  \end{center}
+
+\end{frame}
+
+\end{document}
