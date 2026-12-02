@@ -43,6 +43,42 @@
   upquote=true,
   literate={-}{-}1}
 
+% The following language definitoin is Copyright 2017 Sergei Tikhomirov, MIT License
+% https://github.com/s-tikhomirov/solidity-latex-highlighting/
+\lstdefinelanguage{Solidity}{
+        keywords=[1]{anonymous, assembly, assert, balance, break, call, callcode, case, catch, class, constant, continue, constructor, contract, debugger, default, delegatecall, delete, do, else, emit, event, experimental, export, external, false, finally, for, function, gas, if, implements, import, in, indexed, instanceof, interface, internal, is, length, library, log0, log1, log2, log3, log4, memory, modifier, new, payable, pragma, private, protected, public, pure, push, require, return, returns, revert, selfdestruct, send, solidity, storage, struct, suicide, super, switch, then, this, throw, transfer, true, try, typeof, using, value, view, while, with, addmod, ecrecover, keccak256, mulmod, ripemd160, sha256, sha3}, % generic keywords including crypto operations
+        keywordstyle=[1]\color{blue}\bfseries,
+        keywords=[2]{address, bool, byte, bytes, bytes1, bytes2, bytes3, bytes4, bytes5, bytes6, bytes7, bytes8, bytes9, bytes10, bytes11, bytes12, bytes13, bytes14, bytes15, bytes16, bytes17, bytes18, bytes19, bytes20, bytes21, bytes22, bytes23, bytes24, bytes25, bytes26, bytes27, bytes28, bytes29, bytes30, bytes31, bytes32, enum, int, int8, int16, int24, int32, int40, int48, int56, int64, int72, int80, int88, int96, int104, int112, int120, int128, int136, int144, int152, int160, int168, int176, int184, int192, int200, int208, int216, int224, int232, int240, int248, int256, mapping, string, uint, uint8, uint16, uint24, uint32, uint40, uint48, uint56, uint64, uint72, uint80, uint88, uint96, uint104, uint112, uint120, uint128, uint136, uint144, uint152, uint160, uint168, uint176, uint184, uint192, uint200, uint208, uint216, uint224, uint232, uint240, uint248, uint256, var, void, ether, finney, szabo, wei, days, hours, minutes, seconds, weeks, years}, % types; money and time units
+        keywordstyle=[2]\color{teal}\bfseries,
+        keywords=[3]{receive, fallback, block, blockhash, coinbase, difficulty, gaslimit, number, timestamp, msg, data, gas, sender, sig, value, now, tx, gasprice, origin},             % environment variables
+        keywordstyle=[3]\color{violet}\bfseries,
+        identifierstyle=\color{black},
+        sensitive=true,
+        comment=[l]{//},
+        morecomment=[s]{/*}{*/},
+        commentstyle=\color{gray}\ttfamily,
+        stringstyle=\color{red}\ttfamily,
+        morestring=[b]',
+        morestring=[b]"
+}
+
+\lstset{ % define general preferences
+        language=Solidity,
+        %backgroundcolor=\color{verylightgray},
+        extendedchars=true,
+        basicstyle=\scriptsize\ttfamily,
+        showstringspaces=false,
+        showspaces=false,
+        numbers=none,
+        numberstyle=\footnotesize,
+        numbersep=9pt,
+        tabsize=2,
+        breaklines=true,
+        showtabs=false,
+        captionpos=b,
+        escapeinside={||},
+}
+
 \renewcommand{\algorithmicrequire}{\textbf{Input:}}
 \renewcommand{\algorithmicensure}{\textbf{Output:}}
 
@@ -1581,6 +1617,995 @@ tx = \{
     \includegraphics[width=\textwidth,clip=false]{pictures/finality.png}
   \end{center}
 
+\end{frame}
+
+\begin{frame}
+  \frametitle{Ethereum: The world computer}
+
+  \begin{greenbox}{}
+    An open source, globally \alert{decentralized computing infrastructure}
+    that executes programs called \alert{smart contracts}, written
+    in a \alert{Turing-complete} programming language, translated into
+    bytecode and run on a \alert{virtual machine}. It uses a
+    \alert{blockchain} to synchronize and store the system's \alert{state} changes
+    (key/value tuples), along
+    with a cryptocurrency called \alert{ether} to \alert{meter and constrain}
+    execution resource costs. It enables developers to build
+    \alert{decentralized applications} with \alert{built-in economic functions}
+  \end{greenbox}
+
+  \begin{center}
+    \includegraphics[scale=0.3,clip=false]{pictures/world-computer.jpg}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{DApps}
+
+  \begin{greenbox}{DApps = smart contracts (Solidity) + web3 frontend (JavaScript\ldots)}
+    \begin{center}
+      \includegraphics[scale=0.43,clip=false]{pictures/dapps.png}
+    \end{center}
+  \end{greenbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{People behind Ethereum}
+
+  \begin{center}
+  \begin{tabular}{c@{\hskip 1.5cm}c}
+    \includegraphics[scale=.3,clip=false]{pictures/vitalik_buterin.jpg} &
+    \includegraphics[scale=.247,clip=false]{pictures/gavin_wood.jpg} \\
+    Vitalik Buterin & Gavin Wood
+  \end{tabular}
+  \end{center}
+  
+\end{frame}
+
+\begin{frame}\frametitle{References about Ethereum}
+
+  \begin{center}
+    Yellow Paper: \url{https://ethereum.github.io/yellowpaper/paper.pdf}\\
+    \mbox{}\\
+    \begin{tabular}{c@{\hskip 1.5cm}c}
+      \includegraphics[scale=.3,clip=false]{pictures/mastering-ethereum.jpg} &
+      \includegraphics[scale=.3,clip=false]{pictures/building-games.jpg}
+    \end{tabular}
+  \end{center}
+
+  \begin{center}
+    \url{https://github.com/ethereumbook/ethereumbook} (for free!)
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Deterministic (infinite) state machine}
+
+  \begin{greenbox}{A very abstract view of blockchain}
+    A blockchain is a distributed ledger of transaction requests, aggregated in blocks
+    \begin{itemize}
+    \item[] \hspace*{-3ex}\alert{Bitcoin:} transactions change the set of UTXOs
+    \item[] \hspace*{-3ex}\alert{Ethereum:} transactions change a
+      map $\mathit{key}\to\mathit{value}$
+    \end{itemize}
+    The change must be \alert{deterministic} otherwise consensus cannot be reached!
+  \end{greenbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{Ether denominations and unit names}
+
+  \begin{center}
+    \includegraphics[scale=0.2,clip=false]{pictures/ether-denominations.png}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Ether (ETH) price over the years}
+
+  \begin{center}
+    \includegraphics[scale=0.185,clip=false]{pictures/ether-chart.png}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Ethereum Classic Ether (ETC) price over the years}
+
+  \begin{center}
+    \includegraphics[scale=0.185,clip=false]{pictures/ether-classic-chart.png}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Ethereum history}
+
+  \begin{center}
+    \includegraphics[width=\textwidth,clip=false]{pictures/ethereum-history.jpg}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Wallets}
+
+  \begin{greenbox}{}
+    A wallet is a
+    software application that helps you manage your Ethereum account(s),
+    by keeping your keys, creating and broadcasting transactions:
+    \begin{itemize}
+    \item mobile (MetaMask, Jaxx)
+    \item desktop (Jaxx, Emerald Wallet)
+    \item web-based (MetaMask, MyEtherWallet)
+    \end{itemize}
+  \end{greenbox}
+
+  \pause
+  \bigskip
+  \begin{redbox}{Exercise}
+    Install (\url{https://metamask.io})
+    and play with MetaMask in your browser
+  \end{redbox}
+
+  \pause
+  \bigskip
+  \begin{redbox}{Exercise}
+    Receive tokens from a faucet of the Sepolia testnet:
+    \begin{itemize}
+    \item {\small\url{https://cloud.google.com/application/web3/faucet/ethereum/sepolia}}
+    \item {\small\url{https://sepolia-faucet.pk910.de/}}
+    \end{itemize}
+  \end{redbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{Externally owned accounts (EOA) and contracts}
+
+  \begin{greenbox}{}
+    EOAs have keys, contracts have code, both have an address
+  \end{greenbox}
+  
+  \begin{center}
+    \includegraphics[scale=0.35,clip=false]{pictures/eoa-contract.jpg}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}[fragile]\frametitle{Remix: An IDE for Solidity}
+
+  \begin{redbox}{Exercise}
+    Open Remix (\url{https://remix.ethereum.org})
+    and connect to the main network or to the Sepolia network
+    through Metamask. Connect to a local network for testing
+    in your machine
+  \end{redbox}
+
+  \bigskip
+  \pause
+  \begin{redbox}{Exercise}
+    Write, compile, deploy and interact with the contracts:
+    \begin{itemize}
+    \item \<HelloWorld.sol>
+    \item \<HelloWorldOwned.sol>
+    \item \<Notary.sol>
+    \end{itemize}
+    Check the transactions at \url{https://sepolia.etherscan.io}
+  \end{redbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{Too big to fail?}
+
+  \begin{center}
+    \includegraphics[scale=0.15,clip=false]{pictures/ethereum-size.png}
+  \end{center}
+
+  \begin{center}
+    A 20TB disk unit costs 750€ (2026)
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Ethereum transactions}
+
+  \begin{greenbox}{}
+    A transaction is a signed message originated by an EOA, transmitted
+    by the Ethereum network, and recorded on the Ethereum blockchain:
+    \begin{itemize}
+    \item nonce: sequence number per each originating EOA
+    \item gas price: maximum willing to pay
+    \item gas limit: maximum willing to consume
+    \item to: recipient (destination address)
+    \item value: ether sent to destination
+    \item data: generic payload (method name, parameters, contract code\ldots)
+    \item v,r,s: ECDSA signature of the originating EOA
+    \end{itemize}
+  \end{greenbox}
+
+  \begin{center}
+    The address of the originating EOA is implied by v,r,s\\
+    The id of the transaction is the hash of its byte encoding
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Many kinds of transactions}
+
+  \begin{center}
+    \includegraphics[width=\textwidth,clip=false]{pictures/many-transactions.png}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{The nonce}
+
+  \begin{greenbox}{The nonce of an EOA}
+    A scalar value equal to the number of transactions sent from the EOA
+  \end{greenbox}
+
+  \bigskip
+
+  \begin{greenbox}{Wallets keep track of nonces}
+    They increase it and attach it to each transaction they create per
+    originating EOA
+  \end{greenbox}
+
+  \bigskip
+
+  \begin{greenbox}{Nodes check nonces}
+    They count the number $n$ of transactions originated
+    by the EOA. If the nonce is smaller than $n+1$, the
+    transaction is rejected. If the nonce is greater than $n+1$,
+    the transaction is delayed and not yet executed:
+    \begin{itemize}
+    \item this guarantees transaction ordering
+    \item and avoids transaction replaying
+    \end{itemize}
+  \end{greenbox}
+
+  \bigskip
+
+  \begin{redbox}{}
+    \begin{center}
+      Keeping track of nonces is hard for concurrent clients!
+    \end{center}
+  \end{redbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{Why Bitcoin's transactions have no nonce?}
+
+  \begin{greenbox}{Bitcoin's transactions can only transform UTXOs into TXOs}
+    It is not possible to spend a UTXO again, inside the same history:
+    it would be against the consensus rules
+    \begin{itemize}
+    \item[$\Rightarrow$] Executing a valid transaction today makes it invalid tomorrow
+    \end{itemize}
+  \end{greenbox}
+
+  \bigskip
+
+  \begin{greenbox}{Ethereum's transactions can induce any state change or fail}
+    A valid (syntactically correct) transaction can always be executed in Ethereum
+    \begin{itemize}
+    \item[$\Rightarrow$] Executing a valid transaction today doesn't make it invalid tomorrow
+      \alert{(without a nonce)}
+    \end{itemize}
+  \end{greenbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{Gas}
+
+  The price of gas fluctuates, for protection against ETH spikes:
+
+  \medskip
+
+  \begin{greenbox}{\url{https://etherscan.io/gastracker}}
+    \begin{center}
+      \includegraphics[width=\textwidth,clip=false]{pictures/ethgasstation.png}
+    \end{center}
+  \end{greenbox}
+
+  \bigskip
+
+  It is theoretically possible that transactions with $0$ gas price will be eventually
+  processed
+
+  \medskip
+
+  Maximal fees: $\mathit{Gas\ price}\times\mathit{Gas\ limit}
+  \times \mathit{Euros\ per\ Gwei}$
+
+  \medskip
+
+  \begin{redbox}{Example: a very small transaction requires 21000 units of gas}
+    \begin{center}
+      $\mathit{fees} = 0.082\times 10^{-9}\times 21000\times 1522$€$=0.00262$€
+    \end{center}
+  \end{redbox}
+  
+\end{frame}
+
+\begin{frame}\frametitle{To}
+
+  Any $20$ bytes recipient address can be specified (EOA or contract),
+  there is no control!
+
+  \bigskip
+
+  \begin{redbox}{Burning ETH}
+    Sending ether to a nonexistent address means \emph{burning} that ether,
+    since it's practically impossible to identify the private key
+    that controls that address. It is standard practice to burn ether
+    by sending it to the address
+    \begin{center}
+      \<0x000000000000000000000000000000000000dEaD>
+    \end{center}
+  \end{redbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{A smart contract is\ldots}
+
+  \begin{itemize}
+  \item a computer program (not \emph{smart} nor \emph{a contract})
+  \item immutable
+  \item deterministic
+  \item operating on restricted data
+  \item running on a decentralized world computer
+  \end{itemize}
+
+  In Ethereum:
+  \begin{itemize}
+  \item compiled into EVM bytecode
+  \item it has no keys
+  \item its installer gets no automatic privileges
+  \item it runs after a transaction initiated by an EOA
+    \begin{itemize}
+    \item or a chain of transactions initiated by an EOA
+    \item no parallelism, no background processing
+    \end{itemize}
+  \item transactions are atomic
+  \end{itemize}
+  
+\end{frame}
+
+\begin{frame}\frametitle{Solidity}
+
+  \begin{greenbox}{}
+    There are many programming languages for Ethereum smart contracts,
+    but Solidity is the de facto standard:
+    \begin{itemize}
+    \item imperative
+    \item vaguely object-oriented
+    \item in continuous evolution
+    \item \alert{non}-strongly-typed
+    \item unorthogonal features
+    \end{itemize}
+  \end{greenbox}
+
+  \bigskip
+
+  \begin{greenbox}{}
+    \begin{itemize}
+    \item[{\includegraphics[scale=0.03]{pictures/check.png}}] sequence
+    \item[{\includegraphics[scale=0.03]{pictures/check.png}}] conditional
+    \item[{\includegraphics[scale=0.03]{pictures/check.png}}] repetition
+    \end{itemize}
+
+    \begin{center}
+      \alert{$\Rightarrow$ Turing complete (bug or feature?)}
+    \end{center}
+
+  \end{greenbox}
+
+\end{frame}
+
+\begin{frame}[fragile]\frametitle{Select a compiler version}
+
+  \begin{greenbox}{Add a pragma directive}
+    \verb!pragma solidity ^0.8.3! requires to compile with a compiler for version $0.8.x$ with $x\ge 3$
+  \end{greenbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{Basic Solidity types}
+  \begin{greenbox}{\<bool>}
+    with constants \<true> and \<false> and usual operators
+  \end{greenbox}
+  \bigskip
+  \begin{greenbox}{\<int>, \<uint>}
+    signed or unsigned, with usual operators, in increments of 8 bit size:
+    \<uint8>, \<uint16>, \<int24>\ldots. Without specification, they stand for
+    \<int256> and \<uint256>, respectively
+  \end{greenbox}
+  \bigskip
+  \begin{greenbox}{\<fixed>$M\times N$, \<ufixed>$M\times N$}
+    fixed point arithmetic, signed or unsigned, $M$ bits, $N$ decimals
+    after the point: \alert{currently not implemented}
+  \end{greenbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{Back to C's \<void *>}
+
+  \begin{greenbox}{\<address>}
+    A 20-bytes Ethereum address
+
+    \begin{itemize}
+    \item it has a \<balance> field
+    \item there is no \<instanceof> operator
+    \item casts never fail
+    \end{itemize}
+
+  \end{greenbox}
+
+  \bigskip
+
+  \begin{center}
+    \includegraphics[scale=0.04,clip=false]{pictures/frog-prince.png}
+  \end{center}
+
+  \begin{redbox}{}
+    \begin{itemize}
+    \item you can dress a frog as a prince, but it will remain a frog
+    \item you can dress a prince as a frog, but it will remain a prince
+    \item you will understand the difference when you kiss it (segmentation fault)
+    \end{itemize}
+  \end{redbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{Addresses and payable addresses}
+
+  \begin{greenbox}{Members of an \<address>}
+    \begin{description}
+    \item[\<address.balance>] the balance of the address (EOA or contract),
+      such as \<address(this).balance>
+    \item[\<address.call(p)>] sends a method transaction to the address, with the given
+      payload; \alert{returns \<false> in case of failure} (similar to Java's reflection)
+    \end{description}
+  \end{greenbox}
+
+  \bigskip
+
+  \begin{greenbox}{Members of an \<address payable>}
+    Those of \<address>, plus:
+    \begin{description}
+    \item[\<address.transfer(x)>] sends $x$ wei to the address; \alert{throws an exception in case of failure}
+    \item[\<address.send(x)>] as \<transfer>, but \alert{returns \<false> in case of failure}
+    \end{description}
+  \end{greenbox}
+
+\end{frame}
+
+\begin{frame}[fragile]\frametitle{Basic Solidity types}
+
+  \begin{greenbox}{\<bytes>$N$}
+    fixed-size array of bytes, of length $N$
+  \end{greenbox}
+
+  \bigskip
+
+  \begin{greenbox}{\<bytes> or \<string>}
+    variable-sized arrays of bytes
+  \end{greenbox}
+
+  \bigskip
+
+  \begin{greenbox}{Arrays}
+    \<uint32[][5]> is a fixed size array of five dynamic
+    arrays of $32$ bits unsigned integers
+  \end{greenbox}
+
+  \bigskip
+
+  \begin{greenbox}{Enumerations}
+\begin{verbatim}
+enum NAME { A, B, ... }
+\end{verbatim}
+  \end{greenbox}
+
+\end{frame}
+
+\begin{frame}[fragile]\frametitle{Basic Solidity types}
+
+  \begin{greenbox}{Structures}
+\begin{verbatim}
+struct pair {
+  int16 x;
+  uint8 y;
+}
+\end{verbatim}
+  \end{greenbox}
+
+  \medskip
+
+  \begin{greenbox}{Mappings}
+\begin{verbatim}
+mapping(address => uint256) balances;
+\end{verbatim}
+
+A field of type mapping spreads its values into the state through hashing
+
+\begin{itemize}
+\item[$\Rightarrow$] mappings default to $0$
+\item[$\Rightarrow$] there is no \<containsKey> (you need a sentinel value)
+\item[$\Rightarrow$] it is not possible to compute the key set or value set of a mapping
+\item[$\Rightarrow$] it is not possible to iterate on a mapping
+\end{itemize}
+  \end{greenbox}
+
+\end{frame}
+
+\begin{frame}[fragile]\frametitle{Unit multipliers}
+
+  \begin{greenbox}{Time units: \<seconds>, \<minutes>, \<hours>, \<days>}
+\begin{verbatim}
+uint delay = 3 hours;
+\end{verbatim}
+  \end{greenbox}
+
+  \bigskip
+
+  \begin{greenbox}{Ether units: \<wei>, \<finney>, \<szabo>, \<ether>}
+\begin{verbatim}
+require(withdraw_amount <= 0.1 ether);
+\end{verbatim}
+  \end{greenbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{Transaction information}
+
+  \begin{greenbox}{Structures \<msg> and \<tx> are derived from the transaction request}
+    \begin{description}
+    \item[\<msg.sender>] the address of the \alert{caller EOA or contract}
+    \item[\<msg.value>] the ether sent along the transaction
+    \item[\<msg.gasleft>] what remains to consume of the gas limit
+    \item[\<tx.gasprice>] the gas price used for the transaction
+    \item[\<tx.origin>] the address of the \alert{originating EOA}
+    \end{description}
+  \end{greenbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{\<msg.sender> vs \<tx.origin>}
+
+  \begin{center}
+    \includegraphics[scale=0.4,clip=false]{pictures/sender-origin.png}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Block information}
+
+  \begin{greenbox}{The structure \<block> is constructed by the miner}
+    \begin{description}
+    \item[\<block.coinbase>] the address of the miner itself
+    \item[\<block.gaslimit>] the maximum gas that can be spent in the current block
+    \item[\<block.number>] the current block height
+    \item[\<block.timestamp>] the mining time
+    \end{description}
+  \end{greenbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{Visibility modifiers}
+  \begin{description}
+  \item[\<public>] can be accessed from everywhere
+  \item[\<external>] like \<public> but, if called from the same contract,
+    must be prefixed with \<this.> and triggers a new transaction
+  \item[\<internal>] can only be called from the contract where it is defined
+    or from its subtypes
+  \item[\<private>] can only be called from the contract where it is defined
+  \end{description}
+
+  \bigskip
+
+  \begin{greenbox}{\<private> fields}
+    Data is always publicly readable in blockchain, also when \<private>.
+    These modifiers
+    only refer to who can access what and are significant for the compiler only
+  \end{greenbox}
+
+  \bigskip
+
+  \begin{greenbox}{\<public> fields}
+    They can be read from everywhere but only modified from the same contract
+  \end{greenbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{Side-effect modifiers}
+
+  \begin{description}
+  \item[\<view> or \sout{\<constant>}] the function cannot modify the state
+    \begin{center}
+      \includegraphics[scale=0.45,clip=false]{pictures/not-view.png}
+    \end{center}
+  \item[\<pure>] the function cannot modify nor read the state
+    \begin{center}
+      \includegraphics[scale=0.45,clip=false]{pictures/not-pure.png}
+    \end{center}
+  \item[\<payable>] the function can receive incoming payments
+  \end{description}
+
+\end{frame}
+
+\begin{frame}\frametitle{Specifying return type(s) and value(s)}
+
+  \begin{center}
+    \includegraphics[scale=0.52,clip=false]{pictures/returns.png}
+  \end{center}
+
+  \bigskip
+
+  \begin{redbox}{\<return> is not mandatory on every execution path}
+    When missing, the return value(s) defaults to $0$
+  \end{redbox}
+\end{frame}
+
+\begin{frame}\frametitle{Constructors}
+  \begin{greenbox}{}
+    A contract \alert{can} have \alert{up to one} contructor, that gets called
+    only once as part of each transaction that deploys an instance
+    of the contract
+  \end{greenbox}
+
+  \begin{center}
+    \includegraphics[scale=0.55,clip=false]{pictures/constructor.png}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Modifiers (\<Faucet2.sol>)}
+
+  \begin{greenbox}{They can be used to weave aspects into code}
+    \begin{center}
+      \includegraphics[scale=0.4,clip=false]{pictures/modifier.png}
+    \end{center}
+  \end{greenbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{Modifiers}
+
+  \begin{greenbox}{They can be used to do rather weird things}
+    \begin{center}
+      \includegraphics[scale=0.6,clip=false]{pictures/twice.png}
+    \end{center}
+  \end{greenbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{Assertions}
+  \begin{greenbox}{\<require(condition[,msg])>}
+    Evaluates the condition, \alert{that could reasonably not hold}.
+    If false, an exception is thrown and the
+    transaction is reverted. Typically used for checking user input
+  \end{greenbox}
+
+  \bigskip
+
+  \begin{greenbox}{\<assert(condition[,msg])>}
+    Evaluates the condition, \alert{that is expected to hold}.
+    If false, an exception is thrown and the
+    transaction is reverted. Typically used to verify internal run-time conditions
+    for debugging
+  \end{greenbox}
+
+  \bigskip
+
+  \begin{greenbox}{\<revert([msg])> or {\sout{\<throw>}}}
+    Throws an exception and reverts the current transaction
+  \end{greenbox}
+
+  \bigskip
+
+  \begin{redbox}{}
+    \begin{center}
+      There is no way to catch exceptions
+    \end{center}
+  \end{redbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{Specifying gas and value for inner transactions}
+
+  \begin{greenbox}{\<o.foo(pars)> can be decorated}
+    \begin{itemize}
+    \item \<o.foo\{value:v\}(pars)>
+    \item \<o.foo\{gas:g\}(pars)>
+    \item \<o.foo\{value:v,gas:g\}(pars)>
+    \end{itemize}
+  \end{greenbox}
+
+  \bigskip
+
+  \begin{greenbox}{\<new C(pars)> can be decorated}
+    \begin{itemize}
+    \item \<(new C)\{value:v\}(pars)>
+    \item \<(new C)\{gas:g\}(pars)>
+    \item \<(new C)\{value:v,gas:g\}(pars)>
+    \end{itemize}
+  \end{greenbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{Solidity is \alert{not} strongly-typed}
+
+  \begin{enumerate}
+  \item casts are not checked
+  \item parameter types are just Christmas decorations
+  \end{enumerate}
+
+  \bigskip
+
+  \begin{redbox}{}
+    Remember that a function declaring a formal parameter of type
+    \<address> or explicitly \<C> can actually receive any contract, of any
+    type, also completely unrelated to \<C>.
+    Callers can inject malicious code through such parameters!
+  \end{redbox}
+
+  \begin{center}
+    \includegraphics[scale=0.28,clip=false]{pictures/frightened-cat.jpg}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Gas consumption}
+
+  \begin{greenbox}{Each bytecode instruction has a gas cost}
+    \begin{itemize}
+    \item there are services for computing in advance the gas cost \alert{of simple functions}
+      (also Remix tries to do it)
+    \item \alert{their result is wrong in the presence of loops or recursion!}
+      \begin{itemize}
+      \item obvious, since gas cost computation is equivalent to complexity analysis
+        which can be used to decide termination of programs
+        \begin{itemize}
+        \item[$\Rightarrow$] an algorithm for computing gas costs in advance cannot exist
+        \end{itemize}
+      \end{itemize}
+    \item in general, it is important to know which operations (might) cost much gas, and avoid them
+      \begin{itemize}
+      \item loops over unbounded dynamic arrays
+      \item calls to unknown contracts
+      \end{itemize}
+    \end{itemize}
+  \end{greenbox}
+\end{frame}
+
+\begin{frame}\frametitle{A simple Ponzi scheme (\<SimplePonzi.sol>)}
+
+  \begin{center}
+    \includegraphics[width=\textwidth,clip=false]{pictures/simple-ponzi.png}
+  \end{center}
+
+  \begin{center}
+    The first investment will be burned to address \<0x0>
+  \end{center}
+  
+\end{frame}
+
+\begin{frame}\frametitle{Exercise}
+  \begin{enumerate}
+  \item create an account with MetaMask
+  \item charge it from the Sepolia faucet
+  \item write the \<SimplePonzi.sol> contract in Remix
+  \item compile the contract in Remix
+  \item deploy the contract in Sepolia with Remix
+  \item connect to the contract in Sepolia by somebody else
+  \item start calling \<invest> in Remix, with increasing value
+  \end{enumerate}
+
+  \bigskip
+  You can check the current investment and investor from Remix
+
+\end{frame}
+
+\begin{frame}\frametitle{A gradual Ponzi scheme (\<GradualPonzi.sol>)}
+
+  \begin{center}
+    \includegraphics[scale=0.5,clip=false]{pictures/gradual-ponzi.png}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{A simple lottery (\<SimpleLottery.sol>) (1)}
+
+  \begin{center}
+    \includegraphics[scale=0.43,clip=false]{pictures/simple-lottery-1.png}
+  \end{center}
+
+  \begin{center}
+    \<block.timestamp> is the timestamp of the block where the transaction is mined
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{A simple lottery (2)}
+
+  \begin{center}
+    \includegraphics[scale=0.5,clip=false]{pictures/simple-lottery-2.png}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Exercise}
+  \begin{enumerate}
+  \item create an account with MetaMask
+  \item charge it from the Sepolia faucet with 1 ETH
+  \item write the \<SimpleLottery.sol> contract in Remix
+  \item compile the contract in Remix
+  \item deploy the contract in Sepolia with Remix, with 5 minutes for buying tickets
+  \item connect to the contract in Sepolia by somebody else
+  \item buy some tickets before the 5 minutes expire
+  \item the owner of the lottery contract draws the winner
+  \item try to withdraw your price (if any!)
+  \end{enumerate}
+
+  \medskip
+  You can check the winner from Remix
+
+\end{frame}
+
+\begin{frame}\frametitle{Why this complicated withdrawal pattern?}
+
+  \begin{center}
+    \includegraphics[scale=0.46,clip=false]{pictures/simple-auction-withdraw.png}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Why this complicated withdrawal pattern?}
+
+  \begin{greenbox}{\<highestBidder.transfer(highestBid); DON'T DO THIS!!!>}
+    The problem with this call (inside function \<bid()>) is that
+    a broken or malicious bidder might redefine its own \<receive()> function in
+    such a way that it always fails:
+    \begin{itemize}
+    \item all subsequent bidders will get a failure when calling \<bid()>
+    \item the broken or malicious contract will never be replaced by another bidder
+    \end{itemize}
+  \end{greenbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{The reentrancy nightmare}
+
+  \only<1>{
+  \begin{center}
+    \includegraphics[scale=0.5,clip=false]{pictures/simple-auction-withdraw-only.png}
+  \end{center}
+  }
+  \only<2>{
+    \begin{center}
+      Beware: code vulnerable to reentrancy:\\
+    \includegraphics[scale=0.45,clip=false]{pictures/simple-auction-withdraw-only-wrong.png}
+  \end{center}
+  }
+
+  \only<1>{
+    Why this complication of setting \<pendingReturns[msg.sender] = 0>
+    so early?
+  }
+    
+  \only<2>{
+  \begin{greenbox}{Order does matter}
+    \begin{itemize}
+    \item a malicious bidder might redefine its own \<receive()> function
+      in order to call \<withdraw()> back again, as many times as it likes
+    \item it will withdraw its \<amount> as many times as it wants, until
+      the auction contract is depleted
+    \item basically, it runs away with the highest bid and with the bids of all bidders
+      that have not been withdrawn yet
+    \end{itemize}
+  \end{greenbox}
+  }
+
+\end{frame}
+
+\begin{frame}\frametitle{The reentrancy nightmare}
+
+  \begin{center}
+    \includegraphics[width=\textwidth,clip=false]{pictures/re-entrancy.png}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{The DAO attack (2016)}
+
+  \begin{greenbox}{The most famous reentrancy exploit}
+    \begin{itemize}
+    \item the DAO was a contract for autonomous decentralized organizations
+    \item the attacker used reentrancy to steal $50\text{M}\$$ equivalent of ETH
+    \item the Ethereum team decided to make the consensus rules more restrictive in order
+      to make such transactions illegal and get some of that money back
+    \item some node maintainers didn't accept the change and continued
+      operating with the old rules and another chain id, leading to a network hard fork known as
+      Ethereum Classic
+    \end{itemize}
+  \end{greenbox}
+
+  \begin{center}
+    \includegraphics[scale=0.5,clip=false]{pictures/ethereum-vs-ethereum-classic.jpg}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}[fragile]\frametitle{Three ways of sending Ether to \<address>}
+
+  \begin{center}
+    {\small\begin{tabular}{|c|c|c|c|c|}
+      \hline
+      call & gas & \begin{tabular}{c}if it\\fails\end{tabular} & \begin{tabular}{c}can it\\reenter?\end{tabular} & \begin{tabular}{c}any\\action?\end{tabular}\\\hline\hline
+      \<address.transfer(amount)> & 2300 & \begin{tabular}{c}throws\\exception\end{tabular} & no & no\\\hline
+      \<address.send(amount)> & 2300 & \begin{tabular}{c}returns\\false\end{tabular} & no & no\\\hline
+      \<address.call\{value:amount\}("")> & all & \begin{tabular}{c}returns\\false\end{tabular} & \alert{yes} & yes\\\hline
+    \end{tabular}}
+  \end{center}
+
+  When do they fail?
+
+  \begin{itemize}
+  \item if \<address> has no \<receive()> \textbf{and} no \<fallback()>
+  \item if \<address> has a \<receive()> that consumes too much gas
+  \item if \<address> has no \<receive()> but it has a \<fallback()> that consumes too much gas
+  \item if \<address> has a \<receive()> that throws an exception
+  \item if \<address> has no \<receive()> but it has a \<fallback()> that throws an exception
+  \end{itemize}
+
+\end{frame}
+
+\begin{frame}\frametitle{Exercise}
+
+  \begin{greenbox}{Write a \<TicTacToe.sol> smart contract}
+    \begin{itemize}
+    \item the first EOA that calls the payable function \<play(x,y)> becomes player~1:
+      she must pay at least $1000$ Wei
+    \item the second EOA that calls the payable function \<play(x,y)> becomes player~2:
+      he must be different from player~1;
+      he must pay at least what player~1 paid
+    \item subsequent calls to \<play> do not require any paid amount
+    \item if one player wins, the balance of the game goes
+      \begin{itemize}
+      \item $90\%$ to the winner
+      \item $10\%$ to the creator of the game
+      \end{itemize}
+    \item if the game is a draw, $10\%$ of the balance of the game goes to the creator of the game
+    \item after victory or draw, the game resets and is ready to accept new players
+    \end{itemize}
+  \end{greenbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{Security best practice}
+
+  \begin{itemize}
+  \item Minimalism: the simpler, the better
+  \item Code reuse: DRY, use well-known libraries
+  \item Study: be aware of well-known issues and solutions
+  \item Readability: simpler audit
+  \item Test: try corner cases
+  \item Analysis: static or dynamic, still in infancy
+  \end{itemize}
+
+  \bigskip
+
+  \begin{redbox}{}
+    Considering the importance of security for smart contracts,
+    it is questionable to have invented Solidity (hard, new, low-level,
+    with complex semantics) for writing such delicate pieces of software
+  \end{redbox}
+
+  \bigskip
+
+  \begin{center}
+    Remember the DAO
+  \end{center}
+  
 \end{frame}
 
 \end{document}
