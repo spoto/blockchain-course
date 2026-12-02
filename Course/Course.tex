@@ -79,6 +79,7 @@
 
 \newcommand{\wrt}{\textit{wrt.\ }}
 \newcommand{\ie}{, \textit{ie.}, }
+\newcommand{\ieinitial}{\textit{ie.}, }
 
 \newcommand{\numberofscoops}{{\#\mathit{scoops}}}
 \newcommand{\noncesize}{{\mathit{nonce}_{\mathit{size}}}}
@@ -1215,7 +1216,7 @@ tx = \{
 
   \bigskip
 
-  \visible<5->{Bitcoin's Proof of Work (PoW): best means \emph{with some arbitrary data (nonce) that minimizes the hash of the block}}
+  \visible<5->{Bitcoin's {\color{blue}Proof of Work (PoW)}: best means \emph{\alert{who did more work} to find data (nonce) that minimizes the hash of the block}}
 
 \end{frame}
 
@@ -1305,12 +1306,66 @@ tx = \{
 
   \bigskip
 
-  Bitcoin's Proof of Work (PoW): best means \emph{with some arbitrary data (nonce) that minimizes the hash of the block}
+  Bitcoin's {\color{blue}Proof of Work (PoW)}: best means \emph{\alert{who did more work} to find data (nonce) that minimizes the hash of the block}
 
   \pause
+  \medskip
+
+  Tendermint's {\color{blue}Proof of Stake (PoS)}: best means \emph{\alert{with the more money} (\ieinitial who has more at stake)}
+
+\end{frame}
+
+\begin{frame}\frametitle{Proof of Stake (PoS)}
+
+  \begin{itemize}
+  \item currently the most used consensus algorithm
+  \item almost all blockchains use PoS nowadays, almost only Bitcoin
+    remains with PoW
+    \begin{itemize}
+    \item Ethereum transitioned from PoW to PoS in 2022
+    \end{itemize}
+  \end{itemize}
+
+  \bigskip
+  \pause
+  Main criticisms:
+  \begin{itemize}
+  \item rich decide more than poor
+  \item rich become richer
+  \item being rich does not entail being honest
+  \item to be a miner, one needs to ask for permission and qualify
+  \item miners become a closed clique (a mafia?)
+  \item maintenance of miners is critical and hard
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Blockchain mining as a competitive puzzle}
+
+  Mining of a \textbf{next} block on top of a \textbf{block}:
+  \quad\begin{tikzpicture}[scale=0.5,>=Stealth]
+    \draw (0,1.5) rectangle +(2,1) [fill=alicecolor];
+    \draw[->] (1,1.5) -- +(0,-0.5);
+    \draw (0,0) rectangle +(2,1) [fill=pink!70!white];
+    \draw (1,0) node[above] {\textbf{block}};
+    \draw (1,1.5) node[above] {\textbf{next}};
+  \end{tikzpicture}
+
+  \begin{description}
+  \item[{\color{red}challenge:}] derive (deterministically) a challenge from the \textbf{block}
+  \item[{\color{red}answer:}] send all peers a \textbf{next} that satisfies the challenge
+  \item[{\color{red}competition:}] in case of more \textbf{next}, select a \emph{best} one
+  \end{description}
+
   \bigskip
 
-  Mokamint's Proof of Space (PoSp): best means \emph{with some data (nonce) from a precomputed set (plot) that minimizes a delay function}
+  Bitcoin's {\color{blue}Proof of Work (PoW)}: best means \emph{\alert{who did more work} to find data (nonce) that minimizes the hash of the block}
+
+  \medskip
+  Tendermint's {\color{blue}Proof of Stake (PoS)}: best means \emph{\alert{with the more money} (\ieinitial who has more at stake)}
+
+  \pause
+  \medskip
+  Mokamint's {\color{blue}Proof of Space (PoSp)}: best means \emph{\alert{who allocated more space} for a file (plot) to quickly find data (nonce) that minimizes a delay function}
 
 \end{frame}
 
@@ -1424,7 +1479,7 @@ tx = \{
 
   \pause
 
-  \begin{itemize}
+  \begin{itemize}[<+->]
   \item yes, since proof of space uses almost no CPU during the mining phase
     \begin{itemize}
     \item this preserves the battery of the device
@@ -1483,11 +1538,11 @@ tx = \{
 \begin{frame}\frametitle{Take part in the evaluation of Mokaminter}
 
   \begin{center}
-    \includegraphics[width=0.3\textwidth,clip=false]{pictures/I_want_you}
+    \includegraphics[width=0.25\textwidth,clip=false]{pictures/I_want_you}
   \end{center}
 
-  Install Mokaminter from Google Play on your Android device and use it
-  for 24 hours for mining for Hotmoka
+  Install Mokaminter from Google Play (\url{https://play.google.com/store/apps/details?id=io.mokamint.android.mokaminter}) on your Android device and let it mine
+  for 24 hours
 
   \medskip
 
