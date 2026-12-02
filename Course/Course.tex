@@ -24,9 +24,6 @@
 \usepackage{amssymb}
 \usepackage{amsfonts}
 \usepackage{tikz}
-%\usetikzlibrary {arrows.meta,graphs,graphdrawing}
-%\usegdlibrary{layered}
-%\usegdlibrary{trees}
 \usetikzlibrary{decorations.pathreplacing}
 \usetikzlibrary {arrows.meta}
 \usepackage{algorithm,algpseudocode}
@@ -122,9 +119,9 @@
 \newcommand{\nextpower}{\power_\mynext}
 
 \subtitle{Blockchain Course}
-\title{Bitcoin}
+\title{A short introduction to blockchain technology}
 \institute{Universit\`a di Verona, Italy}
-\date{October 2024}
+\date{December 2026}
 
 \setbeamercovered{invisible}
 
@@ -138,8 +135,142 @@
   \titlepage
 \end{frame}
 
+\begin{frame}\frametitle{The mainstream view of blockchain}
+
+  \begin{center}
+    \includegraphics[scale=0.209,clip=false]{pictures/dropout.png}
+    \hspace*{2ex}
+    \includegraphics[scale=0.29,clip=false]{pictures/insane.png}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{The mainstream view of blockchain}
+
+  \begin{center}
+    \includegraphics[scale=0.4,clip=false]{pictures/elon-dogecoin}\\
+    In dog we trust (not anymore)
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{History}
+
+  \begin{itemize}
+  \item[1988] proof-of-work (Dwork \& Naor)
+  \item[1991] a cryptographically secure chain of blocks (Haber \& Stornetta)
+  \item[199x] smart contracts (Szabo)
+  \item[2008] Bitcoin (Nakamoto)
+  \item[2012] proof-of-stake (Peercoin)
+  \item[2013] Ethereum (Buterin \& Wood)
+  \item[2014] Tendermint generic proof-of-stake engine (Kwon)
+  \item[2022] Ethereum 2.0 adopts the proof-of-stake
+  \end{itemize}
+  
+\end{frame}
+
+\begin{frame}\frametitle{Distributed network}
+
+  \begin{center}
+    \includegraphics[scale=0.22,clip=false]{pictures/distributed.jpg}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Cryptocurrencies}
+
+  \begin{center}
+    \includegraphics[scale=0.258,clip=false]{pictures/market.png}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Bitcoin chart}
+
+  \begin{center}
+    \includegraphics[width=\textwidth,clip=false]{pictures/bitcoin-coinmarketcap.png}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Bitcoin capitalization (2018)}
+
+  \begin{center}
+    \includegraphics[scale=0.16,clip=false]{pictures/bitcoin-capitalization.jpg}
+  \end{center}
+
+  \begin{center}
+    source: \url{HowMuch.net}, a financial literacy website
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Bitcoin transactions}
+
+  \begin{center}
+    \includegraphics[scale=0.7,clip=false]{pictures/bitcoin-daily.png}
+  \end{center}
+
+  \begin{center}
+    Around 300,000 transactions per day
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Electronic money transactions (2026)}
+
+  \begin{center}
+    \alert{Visa}: around 900,000,000 transactions per day\\
+    \alert{UnionPay}: around 970,000,000 transactions per day\\
+    \alert{Mastercard}: around 480,000,000 transactions per day\\
+    \alert{PIX}: around 300,000,000 transactions per day\\
+    \alert{Bitcoin}: around 400,000 transactions per day
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Bitcoin transaction fees}
+
+  \begin{center}
+    \includegraphics[width=\textwidth,clip=false]{pictures/bitcoin-fees.png}
+  \end{center}
+
+  \begin{center}
+    Independent from the transacted value
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Credit cards transaction fees}
+
+  \begin{center}
+    \includegraphics[width=\textwidth,clip=false]{pictures/credit-cards-fees.png}
+  \end{center}
+
+  \begin{center}
+    Proportional to the transacted value
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{The hype cycle}
+
+  \begin{center}
+    \includegraphics[width=\textwidth,clip=false]{pictures/hype-cycle.png}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{Beyond the hype}
+
+  \begin{center}
+    \includegraphics[scale=0.4,clip=false]{pictures/blockchain-applications.png}
+  \end{center}
+
+\end{frame}
+
 \begin{frame}
-  \frametitle{The internet of money}
+  \frametitle{Bitcoin: The internet of money}
 
   \begin{greenbox}{What do we expect from money}
     \begin{itemize}
@@ -166,14 +297,14 @@
 
 \end{frame}
 
-\begin{frame}\frametitle{Reference used in this course}
+\begin{frame}\frametitle{Reference about Bitcoin}
 
   \begin{center}
     \includegraphics[scale=.35,clip=false]{pictures/mastering-bitcoin.jpg}
   \end{center}
 
   \begin{center}
-    \url{https://github.com/bitcoinbook/bitcoinbook}
+    \url{https://github.com/bitcoinbook/bitcoinbook} (for free!)
   \end{center}
 
 \end{frame}
@@ -216,11 +347,11 @@
 
 \begin{frame}\frametitle{Mobile wallets}
 
-  At the first start-up, a bitcoin address is created for you, then transactions
+  At the first start-up, a bitcoin address is \alert{randomly chosen} for you, then transactions
   from/to that address are tracked:
 
   \begin{center}
-    \includegraphics[scale=0.27,clip=false]{pictures/bitcoin-wallet.png}
+    \includegraphics[scale=0.25,clip=false]{pictures/bitcoin-wallet.png}
   \end{center}
 
   The \alert{address} can be seen as our IBAN. Its creation
@@ -353,9 +484,6 @@
   \begin{enumerate}
   \item Alice's wallet keeps a list of all known unspent outputs for the address
     of Alice
-    \begin{itemize}
-    \item if it does not know it, it can query the bitcoin network through an API
-    \end{itemize}
   \item her wallet selects a subset $\mathit{inputs}$ of the unspent outputs, enough to cover
     the $\mathit{amount}$ of the transaction
     \begin{itemize}
@@ -411,7 +539,7 @@
   \bigskip
 
   \begin{greenbox}{}
-    Typically, $\mu$ belongs to the person/organization who owns the machine that runs the node
+    Typically, $\mu$ belongs to the person/organization who owns the machine that runs the miner
   \end{greenbox}
 
   \bigskip
@@ -526,23 +654,6 @@
 
 \end{frame}
 
-\begin{frame}\frametitle{Bitcoin addresses}
-
-  \begin{itemize}
-  \item private key: $256$ bits ($32$ bytes)
-  \item public key: $256$ bits
-  \item bitcoin address: $160$ bits ($20$ bytes \emph{ie.}, $40$ hex digits)
-  \item usually represented in base 58 for compaction and with checksum
-  \end{itemize}
-
-  \begin{center}
-    \includegraphics[scale=1,clip=false]{pictures/mbc2_0401.png}
-  \end{center}
-
-  \[A=\mathit{RIPEMD160}(\mathit{SHA256}(K))\]
-
-\end{frame}
-
 \begin{frame}
   \frametitle{Wallets}
 
@@ -593,16 +704,6 @@
     \end{center}
   \end{greenbox}
 
-\end{frame}
-
-\begin{frame}\frametitle{Practical considerations}
-
-  \begin{itemize}
-  \item keep the mnemonic on paper, never in digital form
-  \item memorize the password
-  \item let somebody else memorize the password (at least, before you die)
-  \end{itemize}
-
   \bigskip
 
   \begin{redbox}{There are no \emph{wrong} passwords}
@@ -612,6 +713,10 @@
 \end{frame}
 
 \begin{frame}[fragile]\frametitle{A transaction, in detail}
+
+  \begin{center}
+    \phantom{two new UTXOs (unspent transaction outputs)}
+  \end{center}
 
   {\scriptsize\begin{alltt}
 \{
@@ -1114,6 +1219,73 @@ tx = \{
 
 \end{frame}
 
+\begin{frame}[fragile]{Bitcoin's proof of work mining is brute force}
+ 
+\begin{algorithm}[H] 
+\caption{Bitcoin's Proof of Work}
+\begin{algorithmic}[1]
+\Require{$block$, $difficulty$, $max$} 
+\Ensure{$next$ (a valid child of $block$, or null)}
+\Statex
+\State {$next$ $\gets$ null}
+\For{$nonce \gets 0$ to $max$}
+\State {$candidate$ $\gets$ valid next of block that uses $nonce$}
+\If{hash($candidate$) $\le$ $difficulty$}
+\If{$next$ = null \textbf{or} hash($candidate$) $<$ hash($next$)}
+\State {$next$ $\gets$ $candidate$}
+\EndIf
+\EndIf
+\EndFor
+\State \Return {$next$}
+\end{algorithmic}
+\end{algorithm} 
+
+\end{frame}
+
+\begin{frame}\frametitle{Mining}
+
+  \begin{center}
+    \includegraphics[scale=0.05,clip=false]{pictures/mining.png}
+  \end{center}
+
+  \medskip
+
+  \begin{greenbox}{The vision of the miner}
+    The goal of mining is to mint new coins and earn money
+  \end{greenbox}
+
+  \bigskip
+
+  \begin{greenbox}{The vision of Nakamoto}
+    The goal of mining is to secure the bitcoin network: \alert{a single
+    node cannot always win the competition and determine the history}
+    \begin{itemize}
+    \item without Proof of Space: a miner faster than \alert{each} other
+      miner determines the history
+    \item with Proof of Space: a miner must be faster than the \alert{sum of all}
+      the other miners to determine the history (very unlikely!)
+    \end{itemize}
+  \end{greenbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{Difficulty over time}
+
+  \begin{center}
+    \includegraphics[width=\textwidth,clip=false]{pictures/difficulty.jpg}
+  \end{center}
+
+\end{frame}
+
+\begin{frame}\frametitle{PoW costs electricity (2025)}
+
+  \begin{tabular}{cc}
+    \includegraphics[scale=0.22,clip=false]{pictures/bitcoin-consumption.jpg} &
+    \includegraphics[scale=0.1,clip=false]{pictures/greta.jpg}
+  \end{tabular}
+    
+\end{frame}
+
 \begin{frame}{Blockchain mining as a competitive puzzle}
 
   Mining of a \textbf{next} block on top of a \textbf{block}:
@@ -1142,7 +1314,7 @@ tx = \{
 
 \end{frame}
 
-\begin{frame}[fragile]{Proof of space mining}
+\begin{frame}[fragile]{Proof of Space mining}
  
 \begin{algorithm}[H] 
 \caption{Proof of Space}
@@ -1171,7 +1343,7 @@ tx = \{
     \item efficient code already exists (Bitcoin)
     \item remote mining is hard (large bandwidth)
     \item it needs significant investment, energy, good networking
-    \item extremely unlikely in a poor country
+    \item practical only in countries with good infrastructure and low energy costs (the Gulf, China)
     \end{itemize}
   \end{greenbox}
 
@@ -1180,11 +1352,11 @@ tx = \{
 
   \begin{greenbox}{Mining for Proof of Space}
     \begin{itemize}
-    \item fully decentralized, minimal computational cost, high disk usage
+    \item fully decentralized, minimal computational cost, heavy disk usage
     \item only vertical undocumented code exists
     \item remote mining is easy (minimal bandwidth)
     \item it needs no investment, almost no energy, minimal bandwidth
-    \item possible also in poor countries
+    \item possible everywhere, also in poor countries with little infrastructure
     \end{itemize}
   \end{greenbox}
 \end{frame}
@@ -1277,12 +1449,6 @@ tx = \{
   \end{center}
 \end{frame}
 
-\begin{frame}\frametitle{5G coverage in Brazil}
-  \begin{center}
-    \includegraphics[width=5.6cm]{pictures/5g}
-  \end{center}
-\end{frame}
-
 \begin{frame}\frametitle{Mokaminter: mobile mining on Android}
 
   \begin{center}
@@ -1295,7 +1461,7 @@ tx = \{
 
   \begin{center}
     \hspace*{-1.5ex}\begin{tabular}{r|r|r|c|c|c}
-      {\small crypto} & disk & {\small CPU} & model & kind & region\\\hline\hline
+      {\small crypto} & data & {\small CPU} & model & kind & region\\\hline\hline
       276 & 0.17MB & 5\% & {\small Motorola edge 40 neo} & phone & Italy\\\hline
       310 & 3MB & 2\% & {\small Poco F4} & phone & Italy\\\hline
       138 & 0MB & 0\% & {\small Samsung Galaxy S24} & phone & Brazil \\\hline
@@ -1307,7 +1473,8 @@ tx = \{
       413 & 3.18MB & 4\% & {\small Lenovo Tab M11 TB330XU} & tablet & Italy\\\hline
       103 & 1.06MB & 1\% & {\small Samsung Galaxy Tab S6 Lite} & tablet & Italy\\\hline
        68 & 0.13MB & 0\% & {\small Motorola edge 40 neo} & phone & La R\'eunion\\\hline
-      170 & 2.20MB & 6\% & {\small Motorola edge 40 neo} & phone & Madagascar
+      170 & 2.20MB & 6\% & {\small Motorola edge 40 neo} & phone & Madagascar\\\hline
+       67 & 0.88MB & 1\% & {\small Samsung Galaxy S22} & phone & Spain
     \end{tabular}
   \end{center}
 
@@ -1329,134 +1496,9 @@ tx = \{
   \medskip
 
   Instructions at \url{https://www.hotmoka.io/Mokaminter_EN.pdf}
+  \smallskip
+  Instru\c{c}\~oes em \url{https://www.hotmoka.io/Mokaminter_PT.pdf}
 
-\end{frame}
-
-\begin{frame}\frametitle{Mining}
-
-  \begin{center}
-    \includegraphics[scale=0.1,clip=false]{pictures/mining.png}
-  \end{center}
-
-  \bigskip
-
-  \begin{greenbox}{The vision of the miner}
-    The goal of mining is to mint new coins and earn money
-  \end{greenbox}
-
-  \bigskip
-
-  \begin{greenbox}{The vision of Nakamoto}
-    The goal of mining is to secure the bitcoin network
-  \end{greenbox}
-
-\end{frame}
-
-\begin{frame}\frametitle{Miners are expected to create new \emph{valid} blocks}
-
-  \begin{greenbox}{New valid block = it respects the {\color{pink}{consensus rules}}}
-    \begin{itemize}
-    \item the structure of data in the header and transactions must be correct
-    \item transactions have at least one input (but for coinbase transactions)
-    \item transactions have at least one output
-    \item transactions do not create money (but for coinbase transactions)
-    \item coinbase transactions have a correct reward
-    \item transactions are all valid (their unlocking scripts match the corresponsing locking scripts)
-    \item transaction inputs refer to unspent UTXO only
-      (\alert{no double-spending inside the same history})
-    \item \ldots
-    \end{itemize}
-  \end{greenbox}
-  
-\end{frame}
-
-\begin{frame}\frametitle{Whom should win?}
-
-  \begin{redbox}{The construction of a new block is too easy!}
-    Just a small fraction of a second
-
-    \begin{itemize}
-    \item[$\Rightarrow$] each miner can build as many blocks as it wants
-    \item[$\Rightarrow$] each miner can decide its own history
-    \end{itemize}
-  \end{redbox}
-
-  \bigskip
-  \bigskip
-
-  \pause
-
-  \begin{center}
-    The real genius of Nakamoto:\\
-
-    \mbox{}\\
-    
-    {\Huge make it randomly hard!}
-  \end{center}
-
-\end{frame}
-
-\begin{frame}\frametitle{Proof-of-work (PoW)}
-
-  \begin{greenbox}{Add the following consensus rule}
-    The hash of valid blocks is smaller than
-    a given constant $\mathit{difficulty}$
-  \end{greenbox}
-
-  \bigskip
-
-  \begin{greenbox}{Each miner does some work}
-    \begin{enumerate}
-    \item build a new block
-    \item set the nonce field of its header to a random value
-    \item compute the hash $h$ of the header
-    \item if $h < \mathit{difficulty}$ stop
-    \item go back to step 2
-    \end{enumerate}
-  \end{greenbox}
-
-  \bigskip
-
-  \begin{itemize}
-  \item the nonce in the header of the resulting block is the PoW
-  \item the time to solve this puzzle is inversely proportional to $\mathit{difficulty}$
-  \item the algorithm can be easily run in parallel
-  \end{itemize}
-
-\end{frame}
-
-\begin{frame}\frametitle{The magic behind PoW}
-
-  \begin{greenbox}{}
-    It makes expensive the production of new blocks, in time and cost (electricity)
-    \begin{itemize}
-    \item who produces invalid blocks sees its blocks rejected by peers and wastes resources
-    \item a single node cannot drive the history, since it must fight against
-      the hashing power of all other nodes together
-    \item forks become unlikely, since the probability of finding a new block at the same time
-      is small
-    \end{itemize}
-  \end{greenbox}
-
-\end{frame}
-
-\begin{frame}\frametitle{Difficulty over time}
-
-  \begin{center}
-    \includegraphics[width=\textwidth,clip=false]{pictures/difficulty.jpg}
-  \end{center}
-
-\end{frame}
-
-\begin{frame}\frametitle{PoW costs electricity}
-
-  \begin{greenbox}{2019}
-    \begin{center}
-      \includegraphics[scale=0.17,clip=false]{pictures/bitcoin-consumption.jpg}
-      \includegraphics[scale=0.14,clip=false]{pictures/greta.jpg}
-    \end{center}
-  \end{greenbox}
-    
 \end{frame}
 
 \begin{frame}\frametitle{Consensus attacks}
@@ -1464,7 +1506,7 @@ tx = \{
   \begin{greenbox}{Two main categories}
     \begin{enumerate}
     \item history change (for the topmost few blocks)
-    \item denial-of-service (against specific transactions or accounts)
+    \item censure (against specific transactions or accounts)
     \end{enumerate}
   \end{greenbox}
 
@@ -1478,7 +1520,7 @@ tx = \{
 
 \end{frame}
 
-\begin{frame}\frametitle{Bitcoin has probabilistic finality}
+\begin{frame}\frametitle{Bitcoin and Mokamint have probabilistic finality}
 
   \begin{center}
     \includegraphics[width=\textwidth,clip=false]{pictures/finality.png}
