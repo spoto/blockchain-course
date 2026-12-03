@@ -15,6 +15,7 @@
 \documentclass[11pt]{beamer}  %% versione proiettore
 %%\documentclass[11pt,handout]{beamer} %% versione stampa
 \usepackage{lucidiJb-2ed}
+\usepackage[T1]{fontenc}
 \usepackage{mathtools}
 \usepackage{relsize}
 \usepackage{animate}
@@ -2000,15 +2001,12 @@ tx = \{
 
 \end{frame}
 
-\begin{frame}[fragile]\frametitle{Select a compiler version}
+\begin{frame}[fragile]\frametitle{Basic Solidity types}
 
   \begin{greenbox}{Add a pragma directive}
     \verb!pragma solidity ^0.8.3! requires to compile with a compiler for version $0.8.x$ with $x\ge 3$
   \end{greenbox}
-
-\end{frame}
-
-\begin{frame}\frametitle{Basic Solidity types}
+  \bigskip
   \begin{greenbox}{\<bool>}
     with constants \<true> and \<false> and usual operators
   \end{greenbox}
@@ -2032,7 +2030,7 @@ tx = \{
     A 20-bytes Ethereum address
 
     \begin{itemize}
-    \item it has a \<balance> field
+    \item it has a \<balance> field: \<address(this).balance>
     \item there is no \<instanceof> operator
     \item casts never fail
     \end{itemize}
@@ -2055,24 +2053,24 @@ tx = \{
 
 \end{frame}
 
-\begin{frame}\frametitle{Addresses and payable addresses}
+\begin{frame}\frametitle{Sending money to a payable address}
 
-  \begin{greenbox}{Members of an \<address>}
-    \begin{description}
-    \item[\<address.balance>] the balance of the address (EOA or contract),
-      such as \<address(this).balance>
-    \item[\<address.call(p)>] sends a method transaction to the address, with the given
-      payload; \alert{returns \<false> in case of failure} (similar to Java's reflection)
-    \end{description}
+  \begin{greenbox}{Addresses can be payable}
+    An address is payable if it is:
+    \begin{itemize}
+    \item the address of an EOA
+    \item the address of a contract that defines a function:
+      \<receive() external payable { ... }>
+    \end{itemize}
   \end{greenbox}
 
   \bigskip
 
-  \begin{greenbox}{Members of an \<address payable>}
-    Those of \<address>, plus:
+  \begin{greenbox}{There are three ways to call the \<receive> function of a payable \<address> to send $amount$ money}
     \begin{description}
-    \item[\<address.transfer(x)>] sends $x$ wei to the address; \alert{throws an exception in case of failure}
-    \item[\<address.send(x)>] as \<transfer>, but \alert{returns \<false> in case of failure}
+    \item[\<address.send(amount)>]: \alert{returns \<false> in case of failure}
+    \item[\<address.transfer(amount)>]: \alert{throws an exception in case of failure}
+    \item[\<address.call\{value:amount\}("")>]: \alert{returns \<false> in case of failure} (similar to Java's reflection)
     \end{description}
   \end{greenbox}
 
@@ -2084,20 +2082,20 @@ tx = \{
     fixed-size array of bytes, of length $N$
   \end{greenbox}
 
-  \bigskip
+  \medskip
 
   \begin{greenbox}{\<bytes> or \<string>}
     variable-sized arrays of bytes
   \end{greenbox}
 
-  \bigskip
+  \medskip
 
   \begin{greenbox}{Arrays}
     \<uint32[][5]> is a fixed size array of five dynamic
     arrays of $32$ bits unsigned integers
   \end{greenbox}
 
-  \bigskip
+  \medskip
 
   \begin{greenbox}{Enumerations}
 \begin{verbatim}
@@ -2105,25 +2103,22 @@ enum NAME { A, B, ... }
 \end{verbatim}
   \end{greenbox}
 
-\end{frame}
-
-\begin{frame}[fragile]\frametitle{Basic Solidity types}
-
+  \medskip
   \begin{greenbox}{Structures}
 \begin{verbatim}
 struct pair {
-  int16 x;
-  uint8 y;
+  int16 x; uint8 y;
 }
 \end{verbatim}
   \end{greenbox}
 
-  \medskip
+\end{frame}
 
-  \begin{greenbox}{Mappings}
-\begin{verbatim}
-mapping(address => uint256) balances;
-\end{verbatim}
+\begin{frame}[fragile]\frametitle{Mappings}
+
+  \begin{lstlisting}[language=solidity]
+    mapping(address => uint256) balances;
+  \end{lstlisting}
 
 A field of type mapping spreads its values into the state through hashing
 
@@ -2133,7 +2128,15 @@ A field of type mapping spreads its values into the state through hashing
 \item[$\Rightarrow$] it is not possible to compute the key set or value set of a mapping
 \item[$\Rightarrow$] it is not possible to iterate on a mapping
 \end{itemize}
-  \end{greenbox}
+
+  \bigskip
+
+  \begin{redbox}{Exercise}
+    \begin{itemize}
+    \item \<Ponzi.sol>
+    \item \<PonziGradual.sol>
+    \end{itemize}
+  \end{redbox}
 
 \end{frame}
 
@@ -2141,14 +2144,16 @@ A field of type mapping spreads its values into the state through hashing
 
   \begin{greenbox}{Time units: \<seconds>, \<minutes>, \<hours>, \<days>}
 \begin{verbatim}
+// uint delay = 3 * 60 * 60;
 uint delay = 3 hours;
 \end{verbatim}
   \end{greenbox}
 
   \bigskip
 
-  \begin{greenbox}{Ether units: \<wei>, \<finney>, \<szabo>, \<ether>}
+  \begin{greenbox}{Money units: \<wei>, \<finney>, \<szabo>, \<ether>}
 \begin{verbatim}
+// require (withdraw_amount <= 10000000000000000);
 require(withdraw_amount <= 0.1 ether);
 \end{verbatim}
   \end{greenbox}
@@ -2167,12 +2172,8 @@ require(withdraw_amount <= 0.1 ether);
     \end{description}
   \end{greenbox}
 
-\end{frame}
-
-\begin{frame}\frametitle{\<msg.sender> vs \<tx.origin>}
-
   \begin{center}
-    \includegraphics[scale=0.4,clip=false]{pictures/sender-origin.png}
+    \includegraphics[scale=0.3,clip=false]{pictures/sender-origin.png}
   \end{center}
 
 \end{frame}
@@ -2184,7 +2185,7 @@ require(withdraw_amount <= 0.1 ether);
     \item[\<block.coinbase>] the address of the miner itself
     \item[\<block.gaslimit>] the maximum gas that can be spent in the current block
     \item[\<block.number>] the current block height
-    \item[\<block.timestamp>] the mining time
+    \item[\<block.timestamp>] the mining time (in seconds from Unix epoch)
     \end{description}
   \end{greenbox}
 
@@ -2203,7 +2204,7 @@ require(withdraw_amount <= 0.1 ether);
   \bigskip
 
   \begin{greenbox}{\<private> fields}
-    Data is always publicly readable in blockchain, also when \<private>.
+    Data is always publicly visible in blockchain, also when \<private>.
     These modifiers
     only refer to who can access what and are significant for the compiler only
   \end{greenbox}
@@ -2216,65 +2217,173 @@ require(withdraw_amount <= 0.1 ether);
 
 \end{frame}
 
-\begin{frame}\frametitle{Side-effect modifiers}
+\begin{frame}[fragile]\frametitle{Side-effect modifiers}
 
-  \begin{description}
-  \item[\<view> or \sout{\<constant>}] the function cannot modify the state
-    \begin{center}
-      \includegraphics[scale=0.45,clip=false]{pictures/not-view.png}
-    \end{center}
-  \item[\<pure>] the function cannot modify nor read the state
-    \begin{center}
-      \includegraphics[scale=0.45,clip=false]{pictures/not-pure.png}
-    \end{center}
-  \item[\<payable>] the function can receive incoming payments
-  \end{description}
+\<view> functions can read but cannot modify the state:
+
+\begin{center}
+  \begin{lstlisting}[language=solidity]
+contract C {
+  uint i;
+
+  function theMeaningOfLife() view public returns (uint) { // OK
+    return 42;
+  }
+
+  function foo1() view public returns (uint) { // OK
+    return i;
+  }
+
+  function foo2() view public returns (uint) { // KO
+    i++; // it does not compile
+    return i;
+  }
+}
+  \end{lstlisting}
+\end{center}
 
 \end{frame}
 
-\begin{frame}\frametitle{Specifying return type(s) and value(s)}
+\begin{frame}[fragile]\frametitle{Side-effect modifiers}
 
-  \begin{center}
-    \includegraphics[scale=0.52,clip=false]{pictures/returns.png}
-  \end{center}
+\<pure> functions cannot read nor modify the state:
 
-  \bigskip
+\begin{center}
+  \begin{lstlisting}[language=solidity]
+contract C {
+  uint i;
+
+  function theMeaningOfLife() pure public returns (uint) { // OK
+    return 42;
+  }
+
+  function foo1() pure public returns (uint) { // KO
+    return i; // it does not compile
+  }
+
+  function foo2() pure public returns (uint) { // KO
+    i++; // it does not compile
+    return i;
+  }
+}
+  \end{lstlisting}
+\end{center}
+
+\end{frame}
+
+\begin{frame}[fragile]\frametitle{Specifying return type(s) and value(s)}
+
+  \begin{lstlisting}[language=solidity]
+function min(int a, int b) pure public returns(int) {
+  return a , b ? a : b;
+}
+
+function split(int n, int divisor) pure public returns (int, int) {
+  return (n / divisor, n % divisor);
+}
+
+function split2(int n, int divisor) pure public returns (int quot, int rest) {
+  quot = n / divisor;
+  rest = n % divisor;
+}
+
+(q, r) = split(42, 3);
+(q,  ) = split(42, 3);
+( , r) = split(42, 3);
+  \end{lstlisting}
+
+  \medskip
 
   \begin{redbox}{\<return> is not mandatory on every execution path}
     When missing, the return value(s) defaults to $0$
   \end{redbox}
 \end{frame}
 
-\begin{frame}\frametitle{Constructors}
+\begin{frame}[fragile]\frametitle{Constructors}
+
   \begin{greenbox}{}
     A contract \alert{can} have \alert{up to one} contructor, that gets called
     only once as part of each transaction that deploys an instance
     of the contract
   \end{greenbox}
 
-  \begin{center}
-    \includegraphics[scale=0.55,clip=false]{pictures/constructor.png}
-  \end{center}
+  \bigskip
+
+\begin{lstlisting}[language=solidity]
+contract C {
+  uint private i;
+
+  constructor(uint _i) {
+    i = _i;
+  }
+
+  function get() public view returns(uint) {
+    return i;
+  }
+}
+\end{lstlisting}
+
+\begin{greenbox}{}
+  \begin{itemize}
+  \item A contract without any explicit constructor has an implicit
+    empty constructor without parameters
+  \item Constructors are always implicitly \<public>
+  \end{itemize}
+\end{greenbox}
 
 \end{frame}
 
-\begin{frame}\frametitle{Modifiers (\<Faucet2.sol>)}
+\begin{frame}[fragile]\frametitle{User-defined modifiers}
 
-  \begin{greenbox}{They can be used to weave aspects into code}
-    \begin{center}
-      \includegraphics[scale=0.4,clip=false]{pictures/modifier.png}
-    \end{center}
+  \begin{greenbox}{}
+    They can be used to weave aspects into code
   \end{greenbox}
+
+  \bigskip
+
+  \begin{lstlisting}[language=solidity]
+contract HelloWorldOwned {
+  address public owner;
+  string public greeting = "Bom dia, pessoal!";
+
+  constructor() {
+    owner = msg.sender;
+  }
+
+  modifier onlyOwner() {
+    require(owner == msg.sender, "you are not my owner");
+  }
+
+  function greet() onlyOwner public view returns (string memory) {
+    return greeting;
+  }
+}
+
+  \end{lstlisting}
 
 \end{frame}
 
-\begin{frame}\frametitle{Modifiers}
+\begin{frame}[fragile]\frametitle{User-defined modifiers}
 
-  \begin{greenbox}{They can be used to do rather weird things}
-    \begin{center}
-      \includegraphics[scale=0.6,clip=false]{pictures/twice.png}
-    \end{center}
+  \begin{greenbox}{}
+    They can be used to do rather weird things
   \end{greenbox}
+
+  \bigskip
+
+  \begin{lstlisting}[language=solidity]
+contract Twice {
+  uint i;
+
+  modifier twice {
+    _; _;
+  }
+
+  function increment() public twice { // increments i by 2
+    i++;
+  }
+}
+  \end{lstlisting}
 
 \end{frame}
 
@@ -2307,28 +2416,6 @@ require(withdraw_amount <= 0.1 ether);
       There is no way to catch exceptions
     \end{center}
   \end{redbox}
-
-\end{frame}
-
-\begin{frame}\frametitle{Specifying gas and value for inner transactions}
-
-  \begin{greenbox}{\<o.foo(pars)> can be decorated}
-    \begin{itemize}
-    \item \<o.foo\{value:v\}(pars)>
-    \item \<o.foo\{gas:g\}(pars)>
-    \item \<o.foo\{value:v,gas:g\}(pars)>
-    \end{itemize}
-  \end{greenbox}
-
-  \bigskip
-
-  \begin{greenbox}{\<new C(pars)> can be decorated}
-    \begin{itemize}
-    \item \<(new C)\{value:v\}(pars)>
-    \item \<(new C)\{gas:g\}(pars)>
-    \item \<(new C)\{value:v,gas:g\}(pars)>
-    \end{itemize}
-  \end{greenbox}
 
 \end{frame}
 
@@ -2377,141 +2464,57 @@ require(withdraw_amount <= 0.1 ether);
   \end{greenbox}
 \end{frame}
 
-\begin{frame}\frametitle{A simple Ponzi scheme (\<SimplePonzi.sol>)}
+\begin{frame}\frametitle{Specifying gas and value for inner transactions}
 
-  \begin{center}
-    \includegraphics[width=\textwidth,clip=false]{pictures/simple-ponzi.png}
-  \end{center}
-
-  \begin{center}
-    The first investment will be burned to address \<0x0>
-  \end{center}
-  
-\end{frame}
-
-\begin{frame}\frametitle{Exercise}
-  \begin{enumerate}
-  \item create an account with MetaMask
-  \item charge it from the Sepolia faucet
-  \item write the \<SimplePonzi.sol> contract in Remix
-  \item compile the contract in Remix
-  \item deploy the contract in Sepolia with Remix
-  \item connect to the contract in Sepolia by somebody else
-  \item start calling \<invest> in Remix, with increasing value
-  \end{enumerate}
+  \begin{greenbox}{\<o.foo(pars)> can be decorated}
+    \begin{itemize}
+    \item \<o.foo\{value:v\}(pars)>
+    \item \<o.foo\{gas:g\}(pars)>
+    \item \<o.foo\{value:v,gas:g\}(pars)>
+    \end{itemize}
+  \end{greenbox}
 
   \bigskip
-  You can check the current investment and investor from Remix
 
-\end{frame}
-
-\begin{frame}\frametitle{A gradual Ponzi scheme (\<GradualPonzi.sol>)}
-
-  \begin{center}
-    \includegraphics[scale=0.5,clip=false]{pictures/gradual-ponzi.png}
-  \end{center}
-
-\end{frame}
-
-\begin{frame}\frametitle{A simple lottery (\<SimpleLottery.sol>) (1)}
-
-  \begin{center}
-    \includegraphics[scale=0.43,clip=false]{pictures/simple-lottery-1.png}
-  \end{center}
-
-  \begin{center}
-    \<block.timestamp> is the timestamp of the block where the transaction is mined
-  \end{center}
-
-\end{frame}
-
-\begin{frame}\frametitle{A simple lottery (2)}
-
-  \begin{center}
-    \includegraphics[scale=0.5,clip=false]{pictures/simple-lottery-2.png}
-  \end{center}
-
-\end{frame}
-
-\begin{frame}\frametitle{Exercise}
-  \begin{enumerate}
-  \item create an account with MetaMask
-  \item charge it from the Sepolia faucet with 1 ETH
-  \item write the \<SimpleLottery.sol> contract in Remix
-  \item compile the contract in Remix
-  \item deploy the contract in Sepolia with Remix, with 5 minutes for buying tickets
-  \item connect to the contract in Sepolia by somebody else
-  \item buy some tickets before the 5 minutes expire
-  \item the owner of the lottery contract draws the winner
-  \item try to withdraw your price (if any!)
-  \end{enumerate}
-
-  \medskip
-  You can check the winner from Remix
-
-\end{frame}
-
-\begin{frame}\frametitle{Why this complicated withdrawal pattern?}
-
-  \begin{center}
-    \includegraphics[scale=0.46,clip=false]{pictures/simple-auction-withdraw.png}
-  \end{center}
-
-\end{frame}
-
-\begin{frame}\frametitle{Why this complicated withdrawal pattern?}
-
-  \begin{greenbox}{\<highestBidder.transfer(highestBid); DON'T DO THIS!!!>}
-    The problem with this call (inside function \<bid()>) is that
-    a broken or malicious bidder might redefine its own \<receive()> function in
-    such a way that it always fails:
+  \begin{greenbox}{\<new C(pars)> can be decorated}
     \begin{itemize}
-    \item all subsequent bidders will get a failure when calling \<bid()>
-    \item the broken or malicious contract will never be replaced by another bidder
+    \item \<(new C)\{value:v\}(pars)>
+    \item \<(new C)\{gas:g\}(pars)>
+    \item \<(new C)\{value:v,gas:g\}(pars)>
     \end{itemize}
   \end{greenbox}
 
 \end{frame}
 
-\begin{frame}\frametitle{The reentrancy nightmare}
+\begin{frame}[fragile]\frametitle{Back to paying addresses}
 
-  \only<1>{
   \begin{center}
-    \includegraphics[scale=0.5,clip=false]{pictures/simple-auction-withdraw-only.png}
+    {\small\begin{tabular}{|c|c|c|c|}
+      \hline
+      call & \begin{tabular}{c}gas\\sent\end{tabular} & \begin{tabular}{c}if it\\fails\end{tabular} & \begin{tabular}{c}enough gas\\to reenter?\end{tabular} \\\hline\hline
+      \<address.send(amount)> & 2300 & \begin{tabular}{c}returns\\false\end{tabular} & no \\\hline
+      \<address.transfer(amount)> & 2300 & \begin{tabular}{c}throws\\exception\end{tabular} & no \\\hline
+      \<address.call\{value:amount\}("")> & all & \begin{tabular}{c}returns\\false\end{tabular} & \alert{yes} \\\hline
+    \end{tabular}}
   \end{center}
-  }
-  \only<2>{
-    \begin{center}
-      Beware: code vulnerable to reentrancy:\\
-    \includegraphics[scale=0.45,clip=false]{pictures/simple-auction-withdraw-only-wrong.png}
-  \end{center}
-  }
 
-  \only<1>{
-    Why this complication of setting \<pendingReturns[msg.sender] = 0>
-    so early?
-  }
-    
-  \only<2>{
-  \begin{greenbox}{Order does matter}
+  \bigskip
+  \begin{itemize}
+  \item failure occurs because:
     \begin{itemize}
-    \item a malicious bidder might redefine its own \<receive()> function
-      in order to call \<withdraw()> back again, as many times as it likes
-    \item it will withdraw its \<amount> as many times as it wants, until
-      the auction contract is depleted
-    \item basically, it runs away with the highest bid and with the bids of all bidders
-      that have not been withdrawn yet
+    \item either \<address> is not payable (a contract with no \<receive()>)
+    \item or \<address> has a very complex \<receive()> that exhausts the
+      gas sent (loops, recursion\ldots), more likely with \<send()> and
+      \<transfer()>
     \end{itemize}
-  \end{greenbox}
-  }
-
-\end{frame}
-
-\begin{frame}\frametitle{The reentrancy nightmare}
-
-  \begin{center}
-    \includegraphics[width=\textwidth,clip=false]{pictures/re-entrancy.png}
-  \end{center}
+  \item \alert{reentrancy} means that the \<receive()> function of \<address>
+    contains code that goes back to the place where
+    the paying \<call> is, recursively, hence
+    re-executing a single payment many times!
+    \begin{itemize}
+      \item this requires some gas: impossible with \<send()> and \<transfer()>
+    \end{itemize}
+  \end{itemize}
 
 \end{frame}
 
@@ -2535,49 +2538,163 @@ require(withdraw_amount <= 0.1 ether);
 
 \end{frame}
 
-\begin{frame}[fragile]\frametitle{Three ways of sending Ether to \<address>}
+\begin{frame}\frametitle{The difficult art of sending money}
 
-  \begin{center}
-    {\small\begin{tabular}{|c|c|c|c|c|}
-      \hline
-      call & gas & \begin{tabular}{c}if it\\fails\end{tabular} & \begin{tabular}{c}can it\\reenter?\end{tabular} & \begin{tabular}{c}any\\action?\end{tabular}\\\hline\hline
-      \<address.transfer(amount)> & 2300 & \begin{tabular}{c}throws\\exception\end{tabular} & no & no\\\hline
-      \<address.send(amount)> & 2300 & \begin{tabular}{c}returns\\false\end{tabular} & no & no\\\hline
-      \<address.call\{value:amount\}("")> & all & \begin{tabular}{c}returns\\false\end{tabular} & \alert{yes} & yes\\\hline
-    \end{tabular}}
-  \end{center}
+  \begin{redbox}{Exercise}
+    Consider \<PonziGradual.sol>.
+    \begin{itemize}
+    \item can you image how to attack it with reentrancy?
+    \item what happens if you use \<transfer()> or \<send()>
+      for paying, instead of \<call> ? Any drawback?
+    \end{itemize}
+  \end{redbox}
 
-  When do they fail?
+  \bigskip
 
-  \begin{itemize}
-  \item if \<address> has no \<receive()> \textbf{and} no \<fallback()>
-  \item if \<address> has a \<receive()> that consumes too much gas
-  \item if \<address> has no \<receive()> but it has a \<fallback()> that consumes too much gas
-  \item if \<address> has a \<receive()> that throws an exception
-  \item if \<address> has no \<receive()> but it has a \<fallback()> that throws an exception
-  \end{itemize}
+  \begin{redbox}{Exercise}
+    \<TrustFund.sol>
+    \begin{itemize}
+    \item consider if to use \<send()>, \<transfer()> or \<call()>
+    \item the \<receive()> function of \<TrustFund.sol> requires more than
+      $2300$ units of gas: is this a problem?
+    \end{itemize}
+  \end{redbox}
 
 \end{frame}
 
-\begin{frame}\frametitle{Exercise}
+\begin{frame}[fragile]\frametitle{Avoiding reentrancy: the withdrawal pattern}
 
-  \begin{greenbox}{Write a \<TicTacToe.sol> smart contract}
+  \begin{lstlisting}[language=solidity]
+contract PonziGradual {
+  address[] public investors;
+
+  uint constant public MINIMUM_INVESTMENT = 1000;
+
+  constructor () { investors.push(msg.sender); }
+
+  function invest() payable public {
+     require(msg.value >= MINIMUM_INVESTMENT, "too small investment");
+     uint eachInvestorGets = msg.value / investors.length;
+     for (uint i = 0; i < investors.length; i++)
+       investors[i].call{value: eachInvestorGets}("");
+
+     investors.push(msg.sender);
+  }
+
+
+
+
+
+
+
+
+}
+  \end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile]\frametitle{Avoiding reentrancy: the withdrawal pattern}
+
+  \begin{lstlisting}[language=solidity]
+contract PonziGradual {
+  address[] public investors;
+  mapping (address => uint) public balances; // 1: add this map
+  uint constant public MINIMUM_INVESTMENT = 1000;
+
+  constructor () { investors.push(msg.sender); }
+
+  function invest() payable public {
+     require(msg.value >= MINIMUM_INVESTMENT, "too small investment");
+     uint eachInvestorGets = msg.value / investors.length;
+     for (uint i = 0; i < investors.length; i++)
+       balances[investors[i]] += eachInvestorGets; // 2: don't pay, take note
+
+     investors.push(msg.sender);
+  }
+
+  function withdraw() public returns (bool done) { // 3: let withdraw
+    uint payout = balances[msg.sender];
+    balances[msg.sender] = 0;
+    (done, ) = payable(msg.sender).call{value: payout}("");
+    if (!done)
+      balances[msg.sender] = payout;
+  }
+}
+  \end{lstlisting}
+
+\end{frame}
+
+\begin{frame}\frametitle{The philosophy corner}
+
+  Paying money is difficult because it is an \alert{extrovert operation}:
+  you call the \<receive()> function of some other contract, that you don't know
+  yet when you write your contract: it could do everything! This is
+  against the
+
+  \medskip
+  \begin{greenbox}{Principle of least knowledge}
+    Only talk to you friends
+  \end{greenbox}
+
+  \bigskip
+
+  \begin{greenbox}{The solution: inversion of control}
     \begin{itemize}
-    \item the first EOA that calls the payable function \<play(x,y)> becomes player~1:
-      she must pay at least $1000$ Wei
-    \item the second EOA that calls the payable function \<play(x,y)> becomes player~2:
-      he must be different from player~1;
-      he must pay at least what player~1 paid
-    \item subsequent calls to \<play> do not require any paid amount
-    \item if one player wins, the balance of the game goes
-      \begin{itemize}
-      \item $90\%$ to the winner
-      \item $10\%$ to the creator of the game
-      \end{itemize}
-    \item if the game is a draw, $10\%$ of the balance of the game goes to the creator of the game
-    \item after victory or draw, the game resets and is ready to accept new players
+    \item Don't pay!
+    \item Just take note that $X$ is allowed some money
+    \item Let $X$ come later to withdraw that money itself
     \end{itemize}
   \end{greenbox}
+
+  \medskip
+  We are applying the
+
+  \medskip
+  \begin{greenbox}{Principle of Hollywood}
+    Don't call me, I'll call you
+  \end{greenbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{Exercises}
+
+  \begin{redbox}{\<SlotMachine.sol>}
+    \begin{itemize}
+    \item 25\% of probability of winning
+    \item in case of victory, 4 times the bet goes to the winner
+    \item add a function \<stop()> that stops the slot machine
+      and sends all the collected money to the deployer of the contract
+    \item implement the withdrawal pattern
+    \end{itemize}
+  \end{redbox}
+
+  \bigskip
+
+  \begin{redbox}{\<Lottery.sol>}
+    \begin{itemize}
+    \item modify \<buy(uint n)> in order to buy $n\ge 0$ tickets at once
+    \item implement the withdrawal pattern
+    \end{itemize}
+  \end{redbox}
+
+\end{frame}
+
+\begin{frame}\frametitle{Exercises}
+
+  \begin{redbox}{\<TicTacToe.sol>}
+    \begin{itemize}
+    \item complete the code at the \<TODO>'s
+    \item implement the withdrawal pattern
+    \item add a public function \<reset()> that sends
+      $85\%$ of the total bet to the caller and the remaining $15\%$
+      to the deployer of the contract and restarts the game, but only
+      if both of the following conditions hold (use \<require>):
+      \begin{enumerate}
+      \item the caller is the last player that called \<play()>
+      \item more than five minutes passed since that call to \<play()>
+      \end{enumerate}
+    \end{itemize}
+  \end{redbox}
 
 \end{frame}
 
