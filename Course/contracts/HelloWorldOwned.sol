@@ -10,7 +10,7 @@ contract HelloWorldOwned {
   }
 
   function greet() public view returns (string memory) {
-    require(owner == msg.sender, "I oly greet my owner");
+    require(owner == msg.sender, "I only greet my owner");
     return greeting;
   }
 }

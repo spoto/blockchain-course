@@ -8,14 +8,12 @@ contract SlotMachine {
     require(msg.value == PRICE * 10, "You must buy 10 tickets at deployment"); // 10 finneys
   }
 
-  function play() payable public {
+  function play() payable public returns (bool victory) {
     require(msg.value == PRICE, "You must pay for exactly one ticket"); // 1 finney
-    uint winner = random(4, msg.sender);
-    if (winner == 0) { // 25% of the times
+
+    if (random(4, msg.sender) == 0) // 25% of the times
       // in case of victory, the player earns 3 times the price
-      (bool success, ) = msg.sender.call{value: 4 * PRICE}("");
-      require(success, "Transfer failed");
-    }
+      (victory, ) = msg.sender.call{value: 4 * PRICE}("");
   }
 
   bytes32 private randomValue;
