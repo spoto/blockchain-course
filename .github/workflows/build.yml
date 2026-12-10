@@ -42,6 +42,11 @@ jobs:
         with:
           root_file: Hotmoka.tex
           working_directory: Hotmoka/
+      - name: Compile Course slides
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: Course.tex
+          working_directory: Course/
       - name: Check pdf files
         run: |
           file Introduction/Introduction.pdf | grep -q ' PDF '
@@ -49,6 +54,7 @@ jobs:
           file Ethereum/Ethereum.pdf | grep -q ' PDF '
           file Tendermint/Tendermint.pdf | grep -q ' PDF '
           file Hotmoka/Hotmoka.pdf | grep -q ' PDF '
+          file Course/Course.pdf | grep -q ' PDF '
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
@@ -59,4 +65,5 @@ jobs:
             Ethereum/Ethereum.pdf
             Tendermint/Tendermint.pdf
             Hotmoka/Hotmoka.pdf
+            Course/Course.pdf
         if: always()
